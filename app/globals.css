@@ -1,0 +1,107 @@
+/*
+ * PRISM visual foundation — Triad Tactics: AI Game Arena.
+ *
+ * All values below are VERIFIED against the live PRISM site
+ * (see docs/design/PRISM-DESIGN-SPEC.md §0). Anything not verifiable
+ * is left at the simplest consistent default and flagged UNKNOWN.
+ *
+ * Deliberately absent: gradients (except the documented hover-only accent
+ * wash, not used here), shadows, glassmorphism, rounded corners, animations.
+ */
+
+/* VERIFIED PRISM display faces (authorized files in public/fonts/).
+ * Single Regular weight each — no bold display weight exists upstream;
+ * emphasis comes from size/color/spacing, not weight. */
+@font-face {
+  font-family: "Heal the Web";
+  src: url("/fonts/HealTheWebA-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Heal the Web B";
+  src: url("/fonts/HealTheWebB-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* VERIFIED live-site tokens (:root and .dark are identical upstream). */
+  --prism-bg: #000;
+  --prism-surface: #0a0a0a;
+  --prism-text: #fafafa;
+  --prism-text-muted: #888;
+  --prism-border: #ffffff26;
+  --prism-accent: #ff0080;
+  --prism-secondary: #1a1a1a;
+  --prism-input: #ffffff1a;
+  --prism-destructive: #ff3b30;
+  --prism-radius: 0;
+
+  /* Display stacks: authorized Heal the Web faces first, documented
+   * system fallback second (PRISM-DESIGN-SPEC.md §4). */
+  --font-display: "Heal the Web", system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-display-b: "Heal the Web B", system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+}
+
+/* VERIFIED display utilities (live-site .text-display / .text-display-b). */
+.text-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+
+.text-display-b {
+  font-family: var(--font-display-b);
+  letter-spacing: 0.02em;
+  font-weight: 400;
+}
+
+html {
+  width: 100%;
+  height: 100%;
+  color-scheme: dark;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  color: var(--prism-text);
+  background: var(--prism-bg);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+}
+
+/* VERIFIED selection: accent wash, black text. */
+::selection {
+  background-color: var(--prism-accent);
+  color: #000;
+}
+
+/* Visible keyboard focus (accessibility). Accent outline, square. */
+:focus-visible {
+  outline: 2px solid var(--prism-accent);
+  outline-offset: 2px;
+}
