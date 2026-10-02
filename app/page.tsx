@@ -1,3 +1,4 @@
+import Link from "next/link";
 import styles from "./page.module.css";
 
 /*
@@ -14,6 +15,7 @@ const ROUNDS = [
     tag: "ML MODELS ONLY",
     description:
       "A machine-learning model plays Bluff against other submitted models. LLMs and language-model agents are not permitted.",
+    href: "/games/bluff",
   },
   {
     no: "02",
@@ -21,6 +23,7 @@ const ROUNDS = [
     tag: "ML MODELS ONLY",
     description:
       "A machine-learning model plays UNO against other submitted models. LLMs and language-model agents are not permitted.",
+    href: "/games/uno",
   },
   {
     no: "03",
@@ -28,6 +31,7 @@ const ROUNDS = [
     tag: "APPROVED LLM ONLY",
     description:
       "A fine-tuned approved language model plays Chess against other teams' models. Engines, search algorithms, and rule-based move selection are prohibited.",
+    href: "/games/chess",
   },
 ] as const;
 
@@ -127,17 +131,26 @@ export default function Home() {
         <ol className={styles.rounds}>
           {ROUNDS.map((round) => (
             <li key={round.name} className={styles.round}>
-              <span
-                className={`text-display ${styles.roundNo}`}
-                aria-hidden="true"
+              <Link
+                href={round.href}
+                className={styles.roundLink}
+                aria-label={`${round.no} ${round.name}: View round details`}
               >
-                {round.no}
-              </span>
-              <h3 className={`text-display ${styles.roundName}`}>
-                {round.name}
-              </h3>
-              <p className={styles.tag}>{round.tag}</p>
-              <p className={styles.roundDesc}>{round.description}</p>
+                <span
+                  className={`text-display ${styles.roundNo}`}
+                  aria-hidden="true"
+                >
+                  {round.no}
+                </span>
+                <h3 className={`text-display ${styles.roundName}`}>
+                  {round.name}
+                  <span className={styles.roundArrow} aria-hidden="true">
+                    →
+                  </span>
+                </h3>
+                <span className={styles.tag}>{round.tag}</span>
+                <p className={styles.roundDesc}>{round.description}</p>
+              </Link>
             </li>
           ))}
         </ol>

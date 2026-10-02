@@ -1,0 +1,203 @@
+/*
+ * GameEntry component styles — editorial list row.
+ * Strictly adheres to PRISM design tokens.
+ * Zero cards: no background fill, no box borders, no rounded corners, no shadows.
+ */
+
+.item {
+  list-style: none;
+  border-bottom: 1px solid var(--prism-border);
+  transition: border-color 300ms ease;
+}
+
+.item:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.link {
+  display: grid;
+  grid-template-columns: clamp(3.5rem, 5vw, 5rem) 1fr auto;
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  align-items: start;
+  padding: clamp(2rem, 3.5vw, 3rem) 0;
+  text-decoration: none;
+  color: inherit;
+  outline: none;
+}
+
+.link:focus-visible {
+  outline: 1px solid var(--prism-accent);
+  outline-offset: 4px;
+}
+
+/* Number column */
+.numberCol {
+  user-select: none;
+}
+
+.number {
+  display: block;
+  font-size: clamp(2.5rem, 4.5vw, 3.75rem);
+  line-height: 1;
+  font-weight: 400;
+  color: var(--prism-text-muted);
+  letter-spacing: -0.01em;
+}
+
+/* Info column */
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  color: var(--prism-text);
+  transition: color 250ms ease;
+}
+
+.link:hover .title {
+  color: var(--prism-accent);
+}
+
+/* Outlined tag matching PRISM CLOSED-badge / round tag pattern */
+.tag {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--prism-border);
+  border-radius: 0;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.5625rem;
+  letter-spacing: 0.16em;
+  color: var(--prism-text-muted);
+  text-transform: uppercase;
+}
+
+.description {
+  margin: 0.85rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--prism-text-muted);
+  max-width: 44rem;
+}
+
+/* Metadata strip */
+.metadataList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 1.75rem 0 0;
+  padding: 1.1rem 0 0;
+  border-top: 1px solid var(--prism-border);
+}
+
+.metadataItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.metadataLabel {
+  margin: 0;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--prism-text-muted);
+}
+
+.metadataValue {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--prism-text);
+}
+
+/* Action column */
+.actionCol {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 0.4rem;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  letter-spacing: 0.04em;
+  color: var(--prism-text-muted);
+  white-space: nowrap;
+  transition: color 250ms ease;
+}
+
+.link:hover .action {
+  color: var(--prism-accent);
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform 250ms ease, color 250ms ease;
+}
+
+.link:hover .arrow {
+  transform: translateX(4px);
+  color: var(--prism-accent);
+}
+
+/* Responsive breakdown */
+@media (max-width: 860px) {
+  .link {
+    grid-template-columns: clamp(3rem, 6vw, 4rem) 1fr;
+    gap: 1.5rem;
+  }
+
+  .actionCol {
+    grid-column: 2;
+    padding-top: 0;
+  }
+
+  .metadataList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .link {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .actionCol {
+    grid-column: 1;
+    margin-top: 0.5rem;
+  }
+
+  .metadataList {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .title,
+  .action,
+  .arrow {
+    transition: none;
+    transform: none;
+  }
+}
