@@ -1,0 +1,26 @@
+/*
+ * Reveal — transition shell only. The hidden/visible states are toggled
+ * from the effect, so no-JS and reduced-motion stay fully visible.
+ */
+
+.reveal {
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.hidden {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}
