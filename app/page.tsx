@@ -15,15 +15,15 @@ const ROUNDS = [
     tag: "ML MODELS ONLY",
     description:
       "A machine-learning model plays Bluff against other submitted models. LLMs and language-model agents are not permitted.",
-    href: "/games/bluff",
+    href: "/bluff",
   },
   {
     no: "02",
-    name: "Uno",
+    name: "UNO",
     tag: "ML MODELS ONLY",
     description:
       "A machine-learning model plays UNO against other submitted models. LLMs and language-model agents are not permitted.",
-    href: "/games/uno",
+    href: "/uno",
   },
   {
     no: "03",
@@ -31,7 +31,7 @@ const ROUNDS = [
     tag: "APPROVED LLM ONLY",
     description:
       "A fine-tuned approved language model plays Chess against other teams' models. Engines, search algorithms, and rule-based move selection are prohibited.",
-    href: "/games/chess",
+    href: "/chess",
   },
 ] as const;
 
@@ -85,7 +85,7 @@ export default function Home() {
               Rounds
             </dt>
             <dd className={`text-display ${styles.heroMetaDetail}`}>
-              Bluff · Uno · Chess
+              Bluff · UNO · Chess
             </dd>
           </div>
           <div className={styles.heroMetaCell}>
