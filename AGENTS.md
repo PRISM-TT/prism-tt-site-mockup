@@ -603,3 +603,10 @@ Everything else on the avoid list still applies.
   by click or key. Page scroll is locked only while it runs.
 - The home hero shows ONLY the countdown over the backdrop. The navigation row, title and event
   details appear below it on scroll; the nav row may be sticky with a solid black background.
+
+  ## Owner-approved pages
+- Pages /register, /sign-in, /teams and /join-team may be built as front-end shells in the PRISM
+  style. There is NO working backend yet: submission is not wired to anything and must say so
+  honestly. Sign-in by registered name (not team name) is the owner's intended flow; the
+  verification method is still undecided. No auth libraries, no invented endpoints, no personal
+  data stored in the browser, no fake teams or scores.

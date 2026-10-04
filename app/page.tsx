@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
+import { HomeNav } from "@/components/home-nav";
 import styles from "./page.module.css";
 
 // Check if window is defined to avoid SSR issues with GSAP plugins
@@ -59,6 +60,18 @@ export default function Home() {
     return () => clearInterval(interval);
   }, [targetDate]);
 
+  useEffect(() => {
+    // Home only: stop the browser restoring the games-section scroll
+    // position on reload so refresh opens at the countdown.
+    if (typeof window === "undefined" || !("scrollRestoration" in history)) return;
+    const prev = history.scrollRestoration;
+    history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    return () => {
+      history.scrollRestoration = prev;
+    };
+  }, []);
+
   useGSAP(() => {
     const tl = gsap.timeline();
 
@@ -111,7 +124,12 @@ export default function Home() {
   const marqueeText = "TRIAD TACTICS — AI GAME ARENA — ";
 
   return (
-    <main ref={container} className={styles.main}>
+    <main ref={container} id="top" className={styles.main}>
+      {/* Fixed full-window backdrop (z -1, behind all content) + fixed
+          top nav (out of flow, adds no height; fades in past half the
+          first screen). Friend's hero, countdown, grid, marquee, cards
+          and footer below are untouched. */}
+      <HomeNav />
       {/* Intro Overlay */}
       <div className={`intro-screen ${styles.introScreen}`}>
         <h2 className="intro-text text-display-b" style={{ opacity: 0, color: "var(--prism-text-muted)", fontSize: "1rem", letterSpacing: "0.2em", marginBottom: "1rem", textTransform: "uppercase" }}>PRISM PRESENTS</h2>
@@ -204,7 +222,7 @@ export default function Home() {
       </section>
 
       {/* Games Section */}
-      <section className={styles.gamesSection}>
+      <section id="rounds" className={styles.gamesSection}>
         <h2 className={`text-display-b ${styles.sectionLabel}`}>THREE ROUNDS</h2>
         <div className={styles.gamesGrid}>
           {ROUNDS.map((round) => (
