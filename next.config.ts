@@ -5,7 +5,6 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   async redirects() {
     return [
-      { source: "/games", destination: "/", permanent: false },
       { source: "/games/bluff", destination: "/bluff", permanent: false },
       { source: "/games/uno", destination: "/uno", permanent: false },
       { source: "/games/chess", destination: "/chess", permanent: false },

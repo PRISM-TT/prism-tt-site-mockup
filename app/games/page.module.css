@@ -1,0 +1,188 @@
+/*
+ * Games — PRISM shell: black, thin rules, square corners, tokens only.
+ * List of the three rounds; full rules live on the detail pages.
+ * Clears the fixed HomeNav (taller once it wraps at 900px).
+ */
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: calc(clamp(1.5rem, 4vw, 4rem) + 3.5rem) clamp(1.5rem, 4vw, 4rem)
+    clamp(1.5rem, 4vw, 4rem);
+  /* Transparent so the layout-level HeroBackdrop shows through. */
+  background-color: transparent;
+}
+
+.header {
+  margin-top: 2.75rem;
+  max-width: 44rem;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--prism-text-muted);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.75rem, 7vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  color: var(--prism-text);
+}
+
+.lede {
+  margin: 1.5rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  color: var(--prism-text);
+  max-width: 42rem;
+}
+
+.list {
+  margin: 2.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 56rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.item {
+  margin: 0;
+  padding: 0;
+}
+
+/* Whole-row link: name left, badge right, summary below. Dark surface
+ * so the row reads as a panel over the transparent page backdrop.
+ * Hover treatment mirrors the home game cards. */
+.rowLink {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+  border: 1px solid var(--prism-border);
+  border-radius: 0;
+  background-color: var(--prism-surface);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.4s ease;
+}
+
+.rowLink::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: var(--prism-accent);
+  transition: width 0.4s ease;
+}
+
+.rowLink:hover,
+.rowLink:focus-visible {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.rowLink:hover::after,
+.rowLink:focus-visible::after {
+  width: 100%;
+}
+
+.rowLink:focus-visible {
+  outline: 2px solid var(--prism-accent);
+  outline-offset: 2px;
+}
+
+.rowTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  flex-wrap: wrap;
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  color: var(--prism-text);
+  display: flex;
+  align-items: center;
+  transition: color 0.4s ease;
+}
+
+.rowLink:hover .name {
+  color: var(--prism-accent);
+}
+
+.rowArrow {
+  margin-left: 1rem;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  font-size: 2rem;
+  color: var(--prism-accent);
+}
+
+.rowLink:hover .rowArrow,
+.rowLink:focus-visible .rowArrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Same badge as the home cards. */
+.badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--prism-border);
+  border-radius: 0;
+  color: var(--prism-text-muted);
+  background: rgba(255, 255, 255, 0.03);
+  white-space: nowrap;
+}
+
+.summary {
+  margin: 1.25rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--prism-text-muted);
+  max-width: 44rem;
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding-top: calc(clamp(1.5rem, 4vw, 4rem) + 6.5rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .rowTop {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rowLink,
+  .rowLink::after,
+  .name,
+  .rowArrow {
+    transition: none;
+  }
+}

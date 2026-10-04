@@ -11,7 +11,8 @@
   display: flex;
   flex-direction: column;
   padding: clamp(1.5rem, 4vw, 4rem);
-  background-color: var(--prism-bg);
+  /* Transparent so the layout-level HeroBackdrop shows through. */
+  background-color: transparent;
 }
 
 .nav {

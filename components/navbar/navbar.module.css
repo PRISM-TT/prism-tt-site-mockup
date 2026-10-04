@@ -1,0 +1,111 @@
+/*
+ * Navbar — centred bordered container, square corners.
+ * Tokens only from globals.css.
+ */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  border: 1px solid var(--prism-border);
+  border-radius: 0;
+  padding: 0.75rem 1rem;
+  background: var(--prism-bg);
+}
+
+.wordmark {
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: var(--prism-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0 auto;
+}
+
+.link {
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: var(--prism-text);
+  text-underline-offset: 4px;
+  text-decoration: none;
+  transition: color 300ms;
+}
+
+.link:hover {
+  color: var(--prism-accent);
+  text-decoration: underline;
+}
+
+.register {
+  margin-left: auto;
+  border: 1px solid var(--prism-border);
+  border-radius: 0;
+  background: transparent;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--prism-text-muted);
+  cursor: not-allowed;
+}
+
+.register:disabled {
+  opacity: 1;
+}
+
+/*
+ * Sticky below-hero row — wordmark left; links + Registration form one
+ * right-aligned group (links first, Registration last). Solid black with
+ * a thin bottom border; the page wrapper makes it sticky.
+ * Shares .wordmark/.links/.link/.register.
+ */
+.sticky {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--prism-border);
+  border-radius: 0;
+  padding: 0 0 1rem;
+  background: var(--prism-bg);
+}
+
+.sticky .links {
+  margin: 0 0 0 auto;
+}
+
+.sticky .register {
+  margin-left: 0;
+}
+
+@media (max-width: 640px) {
+  .bar {
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+  }
+
+  .sticky {
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+  }
+
+  .sticky .links {
+    margin: 0;
+    order: 3;
+    width: 100%;
+  }
+
+  .sticky .register {
+    margin-left: auto;
+  }
+
+  .bar .links {
+    margin: 0;
+    order: 3;
+    width: 100%;
+  }
+}

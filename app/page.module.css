@@ -6,7 +6,8 @@
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background-color: var(--prism-bg);
+  /* Transparent so the fixed HeroBackdrop canvas shows through (body stays black). */
+  background-color: transparent;
   position: relative;
   overflow-x: hidden;
 }
@@ -56,7 +57,9 @@
 .gridOverlay {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, transparent 0%, var(--prism-bg) 70%);
+  /* Transparent at the edges so the fixed full-window HeroBackdrop canvas
+     shows through edge-to-edge. Grid lines live in .bgGrid above and stay. */
+  background: transparent;
 }
 
 .heroCountdown {
@@ -150,10 +153,11 @@
 
 /* Large Scrolling Title */
 .largeTitleContainer {
-  padding: 6rem 0;
+  padding: 3.5rem 0;
   border-bottom: 1px solid var(--prism-border);
   overflow: hidden;
-  background-color: var(--prism-bg);
+  /* Transparent so the fixed HeroBackdrop canvas shows through. */
+  background-color: transparent;
   position: relative;
 }
 
@@ -166,7 +170,7 @@
 
 .largeTitleScroll {
   margin: 0;
-  font-size: clamp(6rem, 15vw, 12rem);
+  font-size: clamp(3.4rem, 8.6vw, 6.9rem);
   line-height: 1;
   white-space: nowrap;
   color: rgba(255, 255, 255, 0.1);
@@ -183,7 +187,8 @@
 /* Games Section */
 .gamesSection {
   padding: 6rem clamp(1.5rem, 4vw, 4rem);
-  background-color: var(--prism-bg);
+  /* Transparent so the fixed HeroBackdrop canvas shows through (cards keep --prism-surface). */
+  background-color: transparent;
   display: flex;
   flex-direction: column;
   gap: 3rem;
@@ -240,7 +245,7 @@
 .gameBoxTop {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .gameTag {
@@ -256,7 +261,7 @@
 .gameBoxBottom {
   margin-top: auto;
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
 }
 
@@ -266,9 +271,9 @@
   color: var(--prism-text);
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   transition: color 0.4s ease;
-  text-align: center;
+  text-align: left;
 }
 
 .gameBox:hover .gameName {
