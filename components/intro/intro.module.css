@@ -1,0 +1,71 @@
+/*
+ * Intro overlay — flat black cover with centred text, then ONE flat
+ * white flash layer. No gradients, glow, blur or shadows. Tokens only
+ * from globals.css. Server renders text at opacity 0.
+ */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: #000;
+  cursor: pointer;
+}
+
+/* Single flash layer: 0 → 0.85 in 80ms, back to 0 over 350ms. */
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 51;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  animation: tt-intro-flash 430ms linear forwards;
+}
+
+.kicker {
+  margin: 0;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--prism-text);
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+
+.wordmark {
+  margin: 0;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  text-align: center;
+  color: var(--prism-text);
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+
+.kicker.on,
+.wordmark.on {
+  opacity: 1;
+  transition-duration: 250ms;
+}
+
+@keyframes tt-intro-flash {
+  0% {
+    opacity: 0;
+  }
+  18.6% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}

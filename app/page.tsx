@@ -1,36 +1,34 @@
 import Link from "next/link";
+import { Countdown } from "@/components/countdown";
+import { HeroBackdrop } from "@/components/hero-backdrop";
+import { Intro } from "@/components/intro";
+import { Navbar } from "@/components/navbar";
+import { ScrollCue } from "@/components/scroll-cue";
+import { EVENT_START } from "@/lib/event";
 import styles from "./page.module.css";
 
 /*
- * Triad Tactics homepage — Server Component, no client JS.
+ * Triad Tactics homepage — Server Component shell; Intro, Countdown and
+ * HeroBackdrop are the only client components.
  * Content facts: docs/EVENT-SPEC.md + official rulebook.
- * Full-viewport editorial composition in the PRISM visual language
- * (tokens and restraint only — not a recreation of the PRISM homepage).
+ * Hero shows only the countdown; nav, title and event details follow
+ * below it in normal page flow.
  */
 
 const ROUNDS = [
   {
-    no: "01",
     name: "Bluff",
-    tag: "ML MODELS ONLY",
-    description:
-      "A machine-learning model plays Bluff against other submitted models. LLMs and language-model agents are not permitted.",
+    tag: "ML",
     href: "/games/bluff",
   },
   {
-    no: "02",
     name: "Uno",
-    tag: "ML MODELS ONLY",
-    description:
-      "A machine-learning model plays UNO against other submitted models. LLMs and language-model agents are not permitted.",
+    tag: "ML",
     href: "/games/uno",
   },
   {
-    no: "03",
     name: "Chess",
-    tag: "APPROVED LLM ONLY",
-    description:
-      "A fine-tuned approved language model plays Chess against other teams' models. Engines, search algorithms, and rule-based move selection are prohibited.",
+    tag: "APPROVED LLM",
     href: "/games/chess",
   },
 ] as const;
@@ -62,11 +60,60 @@ const FORMAT_FACTS = [
   },
 ] as const;
 
+/*
+ * Event date line derived from lib/event.ts (Asia/Kolkata), e.g.
+ * "14 OCT 2026 · 1:00 PM IST". Null when the start is unconfirmed.
+ * Asia/Kolkata has no daylight saving, so IST holds year-round.
+ */
+function formatEventDate(iso: string | null): string | null {
+  if (iso === null) return null;
+  const ms = Date.parse(iso);
+  if (Number.isNaN(ms)) return null;
+  const d = new Date(ms);
+  const date = new Intl.DateTimeFormat("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Kolkata",
+  })
+    .format(d)
+    .toUpperCase()
+    .replace(/,/g, "");
+  const clock = new Intl.DateTimeFormat("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: "Asia/Kolkata",
+  })
+    .format(d)
+    .toUpperCase();
+  return `${date} · ${clock} IST`;
+}
+
 export default function Home() {
+  const dateLine = formatEventDate(EVENT_START) ?? "EVENT TIME TBA";
   return (
     <div className={styles.page}>
-      {/* Hero — event identity band. Solid black; no backdrop decoration. */}
-      <header className={styles.hero}>
+      {/* One-time intro overlay, then the fixed full-window canvas. */}
+      <Intro />
+      <HeroBackdrop />
+      {/* Hero — countdown only, centred over the backdrop. */}
+      <header className={styles.intro}>
+        <div className={styles.introBody}>
+          <div className={styles.introContent}>
+            <Countdown target={EVENT_START} hero />
+          </div>
+        </div>
+        <ScrollCue targetId="event-info" />
+      </header>
+
+      {/* Sticky nav row below the hero. */}
+      <div className={styles.stickyNav}>
+        <Navbar variant="sticky" />
+      </div>
+
+      {/* Event identity: the page's single h1 plus the derived date. */}
+      <section id="event-info" aria-label="Event info" className={styles.infoBlock}>
         <p className={`text-display-b ${styles.eyebrow}`}>
           PRISM · TECHTATVA 2026 · CHROMA
         </p>
@@ -74,54 +121,8 @@ export default function Home() {
           TRIAD TACTICS
           <span className={styles.titleAccent}>AI GAME ARENA</span>
         </h1>
-        <p className={styles.lede}>
-          A three-round AI competition. Teams build machine-learning models
-          and fine-tuned language models that compete under a standardized
-          evaluation harness.
-        </p>
-        <dl className={styles.heroMeta}>
-          <div className={styles.heroMetaCell}>
-            <dt className={`text-display-b ${styles.heroMetaTerm}`}>
-              Rounds
-            </dt>
-            <dd className={`text-display ${styles.heroMetaDetail}`}>
-              Bluff · Uno · Chess
-            </dd>
-          </div>
-          <div className={styles.heroMetaCell}>
-            <dt className={`text-display-b ${styles.heroMetaTerm}`}>
-              Team size
-            </dt>
-            <dd className={`text-display ${styles.heroMetaDetail}`}>1–5</dd>
-          </div>
-          <div className={styles.heroMetaCell}>
-            <dt className={`text-display-b ${styles.heroMetaTerm}`}>
-              Window
-            </dt>
-            <dd className={`text-display ${styles.heroMetaDetail}`}>
-              24 HOURS
-            </dd>
-          </div>
-          {/* Event status as metadata — intentional, not orphaned.
-              Future server-authoritative timer integrates here: populate
-              data-event-start / data-event-end with ISO timestamps from the
-              server and replace the TBA line with the countdown client
-              component. No client clock, no invented dates. */}
-          <div className={styles.heroMetaCell}>
-            <dt className={`text-display-b ${styles.heroMetaTerm}`}>
-              Status
-            </dt>
-            <dd
-              className={`text-display-b ${styles.heroMetaTba}`}
-              data-timer-state="tba"
-              data-event-start=""
-              data-event-end=""
-            >
-              EVENT TIME TBA
-            </dd>
-          </div>
-        </dl>
-      </header>
+        <p className={`text-display-b ${styles.eventDate}`}>{dateLine}</p>
+      </section>
 
       {/* The three rounds — dominant full-width band */}
       <section aria-labelledby="rounds" className={styles.roundsSection}>
@@ -134,22 +135,15 @@ export default function Home() {
               <Link
                 href={round.href}
                 className={styles.roundLink}
-                aria-label={`${round.no} ${round.name}: View round details`}
+                aria-label={`${round.name}: View round details`}
               >
-                <span
-                  className={`text-display ${styles.roundNo}`}
-                  aria-hidden="true"
-                >
-                  {round.no}
-                </span>
                 <h3 className={`text-display ${styles.roundName}`}>
                   {round.name}
                   <span className={styles.roundArrow} aria-hidden="true">
                     →
                   </span>
                 </h3>
-                <span className={styles.tag}>{round.tag}</span>
-                <p className={styles.roundDesc}>{round.description}</p>
+                <span className={styles.roundBadge}>{round.tag}</span>
               </Link>
             </li>
           ))}

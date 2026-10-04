@@ -569,3 +569,37 @@ Express backend
        |
        v
 Database
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+## Owner-approved exceptions (hero only)
+
+These override the "Avoid Generic AI / SaaS Design" list ONLY where stated:
+- The hero `HeroBackdrop` may render a 2D canvas of slowly drifting, thin-outlined
+  chess pieces, playing cards and generic UNO-style cards in the white/pink palette.
+- Cards and pieces may slowly flip on their vertical axis (2D scaleX only).
+- Constraints: no gradients, glow, blur, shadows or real 3D; max ~30 objects; no mouse or
+  scroll parallax; paused when the tab is hidden; static when prefers-reduced-motion is set.
+- Countdown digits may animate (short vertical roll, 200ms or less).
+- The hero navigation row may sit below the countdown.
+Everything else on the avoid list still applies.
+
+- The backdrop may be a fixed full-window layer behind every section of the home page,
+  dimmed to 50% opacity once the user scrolls past the hero.
+- UNO-style cards in the backdrop may use thin red, blue, green and yellow outlines
+  (outlines only, low alpha, no fills, try glow). Joker cards may be added to the card mix.
+  - A one-time intro may run on first load of the home page (once per browser session): a black
+  full-window overlay with "PRISM PRESENTS" and "TRIAD TACTICS" for about 1 second, then ONE soft
+  solid-colour flash (no gradients or glow, peak opacity 0.85, under 400ms), then the backdrop
+  shapes briefly speed up and settle. Skipped when prefers-reduced-motion is set, and skippable
+  by click or key. Page scroll is locked only while it runs.
+- The home hero shows ONLY the countdown over the backdrop. The navigation row, title and event
+  details appear below it on scroll; the nav row may be sticky with a solid black background.

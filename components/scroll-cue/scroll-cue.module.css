@@ -1,0 +1,52 @@
+/*
+ * Scroll cue — small bordered popup pinned to the hero's bottom edge.
+ * Square corners, thin border, mono micro-type. Tokens only from
+ * globals.css. No gradients, glow, blur or shadows.
+ */
+
+.cue {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--prism-border);
+  border-radius: 0;
+  background: var(--prism-bg);
+  padding: 0.45rem 0.75rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  color: var(--prism-text-muted);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 300ms ease, color 300ms ease, border-color 300ms ease;
+}
+
+.cue.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.cue:hover,
+.cue:focus-visible {
+  color: var(--prism-accent);
+  border-color: var(--prism-accent);
+}
+
+.arrow {
+  display: inline-block;
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cue {
+    transition: none;
+  }
+}
