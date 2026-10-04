@@ -120,10 +120,13 @@ Full checklist: `EVENT-SPEC.md` §15.
 ## 9. Rejected / removed design directions (do NOT reintroduce)
 
 Split-screen homepage · interactive dot field · gradients · atmospheric glows ·
-geometric background patterns · construction lines · giant background "03" ·
-cyan secondary accent · fullscreen countdown · scroll-linked countdown ·
-compact hero countdown. Motion exists in `package.json` solely as residue of the
-unbuilt countdown plan.
+geometric background patterns · construction lines · cyan secondary accent ·
+fullscreen countdown · scroll-linked countdown · compact hero countdown. Motion
+exists in `package.json` solely as residue of the unbuilt countdown plan.
+Note (2026-10-03): the giant outlined "03" hero figure was deliberately
+reintroduced as a typographic anchor after the empty-hero review — it is an
+intentional exception to the earlier giant-03 rejection, not slop. The
+interactive dot field and split-screen bans still stand.
 
 ## 10. Routes
 

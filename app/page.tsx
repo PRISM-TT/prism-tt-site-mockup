@@ -1,190 +1,234 @@
+"use client";
+import { useRef, useState, useEffect } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
-import { Countdown } from "@/components/countdown";
-import { HeroBackdrop } from "@/components/hero-backdrop";
-import { Intro } from "@/components/intro";
-import { Navbar } from "@/components/navbar";
-import { ScrollCue } from "@/components/scroll-cue";
-import { EVENT_START } from "@/lib/event";
 import styles from "./page.module.css";
 
-/*
- * Triad Tactics homepage — Server Component shell; Intro, Countdown and
- * HeroBackdrop are the only client components.
- * Content facts: docs/EVENT-SPEC.md + official rulebook.
- * Hero shows only the countdown; nav, title and event details follow
- * below it in normal page flow.
- */
-
-const ROUNDS = [
-  {
-    name: "Bluff",
-    tag: "ML",
-    href: "/games/bluff",
-  },
-  {
-    name: "Uno",
-    tag: "ML",
-    href: "/games/uno",
-  },
-  {
-    name: "Chess",
-    tag: "APPROVED LLM",
-    href: "/games/chess",
-  },
-] as const;
-
-const FORMAT_FACTS = [
-  {
-    term: "Team size",
-    detail: "1–5 participants. One team spans all three rounds.",
-  },
-  {
-    term: "Time window",
-    detail:
-      "A 24-hour development and testing period covering development, iteration, and submission preparation for all rounds.",
-  },
-  {
-    term: "Submissions",
-    detail:
-      "One final submission per game. A live testing system gives performance feedback for iterative tuning during the event.",
-  },
-  {
-    term: "Evaluation",
-    detail:
-      "Official evaluation harness plus Dockerfile. Submissions must accept the organizer APIs and return the defined output format.",
-  },
-  {
-    term: "Scoring",
-    detail:
-      "Weighted aggregate across the three rounds. The proposed weighting is 25% Bluff, 25% UNO, 50% Chess — final weighting subject to organizer confirmation.",
-  },
-] as const;
-
-/*
- * Event date line derived from lib/event.ts (Asia/Kolkata), e.g.
- * "14 OCT 2026 · 1:00 PM IST". Null when the start is unconfirmed.
- * Asia/Kolkata has no daylight saving, so IST holds year-round.
- */
-function formatEventDate(iso: string | null): string | null {
-  if (iso === null) return null;
-  const ms = Date.parse(iso);
-  if (Number.isNaN(ms)) return null;
-  const d = new Date(ms);
-  const date = new Intl.DateTimeFormat("en-GB", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    timeZone: "Asia/Kolkata",
-  })
-    .format(d)
-    .toUpperCase()
-    .replace(/,/g, "");
-  const clock = new Intl.DateTimeFormat("en-US", {
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true,
-    timeZone: "Asia/Kolkata",
-  })
-    .format(d)
-    .toUpperCase();
-  return `${date} · ${clock} IST`;
+// Check if window is defined to avoid SSR issues with GSAP plugins
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
 }
 
-export default function Home() {
-  const dateLine = formatEventDate(EVENT_START) ?? "EVENT TIME TBA";
-  return (
-    <div className={styles.page}>
-      {/* One-time intro overlay, then the fixed full-window canvas. */}
-      <Intro />
-      <HeroBackdrop />
-      {/* Hero — countdown only, centred over the backdrop. */}
-      <header className={styles.intro}>
-        <div className={styles.introBody}>
-          <div className={styles.introContent}>
-            <Countdown target={EVENT_START} hero />
-          </div>
-        </div>
-        <ScrollCue targetId="event-info" />
-      </header>
+const ROUNDS = [
+  { no: "01", name: "Bluff", tag: "ML MODELS ONLY", desc: "A machine-learning model plays Bluff against other submitted models. LLMs and language-model agents are not permitted.", href: "/bluff" },
+  { no: "02", name: "UNO", tag: "ML MODELS ONLY", desc: "A machine-learning model plays UNO against other submitted models. LLMs and language-model agents are not permitted.", href: "/uno" },
+  { no: "03", name: "Chess", tag: "APPROVED LLM ONLY", desc: "A fine-tuned approved language model plays Chess against other teams' models. Engines, search algorithms, and rule-based move selection are prohibited.", href: "/chess" },
+];
 
-      {/* Sticky nav row below the hero. */}
-      <div className={styles.stickyNav}>
-        <Navbar variant="sticky" />
+export default function Home() {
+  const container = useRef(null);
+  
+  // Target: Oct 14, 2026 1:00 PM (Local time)
+  const targetDate = new Date("2026-10-14T13:00:00").getTime();
+  const [mounted, setMounted] = useState(false);
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+
+  useEffect(() => {
+    setMounted(true);
+    const interval = setInterval(() => {
+      const now = new Date().getTime();
+      const difference = targetDate - now;
+
+      if (difference > 0) {
+        setTimeLeft({
+          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+          hours: Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+          minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
+          seconds: Math.floor((difference % (1000 * 60)) / 1000),
+        });
+      } else {
+        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+        clearInterval(interval);
+      }
+    }, 1000);
+    
+    // Call once initially to avoid 1s delay
+    const now = new Date().getTime();
+    const difference = targetDate - now;
+    if (difference > 0) {
+      setTimeLeft({
+        days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+        minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
+        seconds: Math.floor((difference % (1000 * 60)) / 1000),
+      });
+    }
+
+    return () => clearInterval(interval);
+  }, [targetDate]);
+
+  useGSAP(() => {
+    const tl = gsap.timeline();
+
+    // Intro Animation
+    tl.to(".intro-text", { opacity: 1, duration: 0.8, stagger: 0.3 })
+      .to(".intro-text", { opacity: 0, duration: 0.6, stagger: 0.1, delay: 1.5 })
+      .to(".intro-screen", { yPercent: -100, duration: 1.2, ease: "power4.inOut" })
+      .from(".hero-countdown", { opacity: 0, scale: 0.9, duration: 1, ease: "power3.out" }, "-=0.5")
+      .from(".bg-grid", { opacity: 0, duration: 1 }, "-=0.5");
+
+    // Scroll Animations for Games
+    gsap.utils.toArray(".game-box").forEach((box: any, i) => {
+      gsap.from(box, {
+        scrollTrigger: {
+          trigger: box,
+          start: "top 85%",
+        },
+        y: 50,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out",
+        delay: i * 0.15
+      });
+    });
+
+    // Infinite horizontal marquee
+    gsap.to(".marquee-content", {
+      xPercent: -50,
+      ease: "none",
+      duration: 15,
+      repeat: -1
+    });
+
+    // Looping animation for the countdown numbers to make it feel alive
+    gsap.to(".time-value", {
+      opacity: 0.7,
+      scale: 0.98,
+      duration: 1.5,
+      yoyo: true,
+      repeat: -1,
+      ease: "sine.inOut",
+      stagger: 0.2
+    });
+
+  }, { scope: container });
+
+  // Format with leading zero
+  const fmt = (val: number) => val.toString().padStart(2, "0");
+
+  const marqueeText = "TRIAD TACTICS — AI GAME ARENA — ";
+
+  return (
+    <main ref={container} className={styles.main}>
+      {/* Intro Overlay */}
+      <div className={`intro-screen ${styles.introScreen}`}>
+        <h2 className="intro-text text-display-b" style={{ opacity: 0, color: "var(--prism-text-muted)", fontSize: "1rem", letterSpacing: "0.2em", marginBottom: "1rem", textTransform: "uppercase" }}>PRISM PRESENTS</h2>
+        <h1 className="intro-text text-display" style={{ opacity: 0, fontSize: "clamp(3rem, 10vw, 8rem)", color: "var(--prism-text)", lineHeight: 1 }}>TRIAD TACTICS</h1>
       </div>
 
-      {/* Event identity: the page's single h1 plus the derived date. */}
-      <section id="event-info" aria-label="Event info" className={styles.infoBlock}>
-        <p className={`text-display-b ${styles.eyebrow}`}>
-          PRISM · TECHTATVA 2026 · CHROMA
-        </p>
-        <h1 className={`text-display ${styles.title}`}>
-          TRIAD TACTICS
-          <span className={styles.titleAccent}>AI GAME ARENA</span>
-        </h1>
-        <p className={`text-display-b ${styles.eventDate}`}>{dateLine}</p>
-      </section>
-
-      {/* The three rounds — dominant full-width band */}
-      <section aria-labelledby="rounds" className={styles.roundsSection}>
-        <h2 id="rounds" className={`text-display-b ${styles.label}`}>
-          Three rounds
-        </h2>
-        <ol className={styles.rounds}>
-          {ROUNDS.map((round) => (
-            <li key={round.name} className={styles.round}>
-              <Link
-                href={round.href}
-                className={styles.roundLink}
-                aria-label={`${round.name}: View round details`}
-              >
-                <h3 className={`text-display ${styles.roundName}`}>
-                  {round.name}
-                  <span className={styles.roundArrow} aria-hidden="true">
-                    →
-                  </span>
-                </h3>
-                <span className={styles.roundBadge}>{round.tag}</span>
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* Competition format — asymmetric label + facts */}
-      <section aria-labelledby="format" className={styles.formatSection}>
-        <h2 id="format" className={`text-display-b ${styles.label}`}>
-          Competition format
-        </h2>
-        <dl className={styles.facts}>
-          {FORMAT_FACTS.map((fact) => (
-            <div key={fact.term} className={styles.fact}>
-              <dt className={`text-display-b ${styles.factTerm}`}>
-                {fact.term}
-              </dt>
-              <dd className={styles.factDetail}>{fact.detail}</dd>
+      {/* Hero / Countdown Section */}
+      <section className={styles.heroSection}>
+        <div className={`bg-grid ${styles.bgGrid}`}>
+          <div className={styles.gridOverlay}></div>
+        </div>
+        
+        <div className={`hero-countdown ${styles.heroCountdown}`}>
+          <div className={styles.countdownBox}>
+            <p className={`text-display-b ${styles.countdownLabel}`}>OCTOBER 14, 1:00 PM</p>
+            <div className={styles.timerDisplay}>
+              {mounted ? (
+                <>
+                  {timeLeft.days > 0 && (
+                    <>
+                      <div className={styles.timeBlock}>
+                        <span className={`text-display time-value ${styles.timeValue}`}>{fmt(timeLeft.days)}</span>
+                        <span className={`text-display-b ${styles.timeUnit}`}>DAYS</span>
+                      </div>
+                      <span className={`text-display ${styles.timeSep}`}>:</span>
+                    </>
+                  )}
+                  <div className={styles.timeBlock}>
+                    <span className={`text-display time-value ${styles.timeValue}`}>{fmt(timeLeft.hours)}</span>
+                    <span className={`text-display-b ${styles.timeUnit}`}>HRS</span>
+                  </div>
+                  <span className={`text-display ${styles.timeSep}`}>:</span>
+                  <div className={styles.timeBlock}>
+                    <span className={`text-display time-value ${styles.timeValue}`}>{fmt(timeLeft.minutes)}</span>
+                    <span className={`text-display-b ${styles.timeUnit}`}>MIN</span>
+                  </div>
+                  <span className={`text-display ${styles.timeSep}`}>:</span>
+                  <div className={styles.timeBlock}>
+                    <span className={`text-display time-value ${styles.timeValue}`}>{fmt(timeLeft.seconds)}</span>
+                    <span className={`text-display-b ${styles.timeUnit}`}>SEC</span>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className={styles.timeBlock}>
+                    <span className={`text-display time-value ${styles.timeValue}`}>00</span>
+                    <span className={`text-display-b ${styles.timeUnit}`}>DAYS</span>
+                  </div>
+                  <span className={`text-display ${styles.timeSep}`}>:</span>
+                  <div className={styles.timeBlock}>
+                    <span className={`text-display time-value ${styles.timeValue}`}>00</span>
+                    <span className={`text-display-b ${styles.timeUnit}`}>HRS</span>
+                  </div>
+                  <span className={`text-display ${styles.timeSep}`}>:</span>
+                  <div className={styles.timeBlock}>
+                    <span className={`text-display time-value ${styles.timeValue}`}>00</span>
+                    <span className={`text-display-b ${styles.timeUnit}`}>MIN</span>
+                  </div>
+                  <span className={`text-display ${styles.timeSep}`}>:</span>
+                  <div className={styles.timeBlock}>
+                    <span className={`text-display time-value ${styles.timeValue}`}>00</span>
+                    <span className={`text-display-b ${styles.timeUnit}`}>SEC</span>
+                  </div>
+                </>
+              )}
             </div>
-          ))}
-        </dl>
+          </div>
+        </div>
+        
+        <button 
+          className={styles.scrollIndicator} 
+          onClick={() => document.getElementById('marquee-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          aria-label="Scroll to Games"
+        >
+          <span className="text-display-b">SCROLL</span>
+          <span className={styles.scrollArrow} aria-hidden="true">↓</span>
+        </button>
       </section>
 
-      {/* Close — entry points plus the unresolved-state notes */}
-      <footer className={styles.close}>
-        <nav aria-label="Event sections" className={styles.entrypoints}>
-        <a href="#rounds" className={`text-display ${styles.entryLink}`}>
-          Rounds
-        </a>
-        <a href="#format" className={`text-display ${styles.entryLink}`}>
-          Format
-        </a>
-        <span className={`text-display-b ${styles.entryMuted}`}>
-          Registration · TBA
-        </span>
-        </nav>
-        <p className={styles.closeNote}>
-          Start time, submission window, and timezone are unconfirmed. Dates
-          will be announced by the organizers.
+      {/* Large Scroll Title */}
+      <section id="marquee-section" className={`large-title-container ${styles.largeTitleContainer}`}>
+        <div className={`marquee-content ${styles.largeTitleWrapper}`}>
+          <h1 className={`text-display ${styles.largeTitleScroll}`} aria-hidden="true">
+            {marqueeText.repeat(4)}
+          </h1>
+          <h1 className={`text-display ${styles.largeTitleScroll}`} aria-hidden="true">
+            {marqueeText.repeat(4)}
+          </h1>
+        </div>
+      </section>
+
+      {/* Games Section */}
+      <section className={styles.gamesSection}>
+        <h2 className={`text-display-b ${styles.sectionLabel}`}>THREE ROUNDS</h2>
+        <div className={styles.gamesGrid}>
+          {ROUNDS.map((round) => (
+            <Link key={round.name} href={round.href} className={`game-box ${styles.gameBox}`}>
+              <div className={styles.gameBoxTop}>
+                <h3 className={`text-display ${styles.gameName}`}>
+                  {round.name}
+                  <span className={styles.gameArrow} aria-hidden="true">→</span>
+                </h3>
+              </div>
+              <div className={styles.gameBoxBottom}>
+                <span className={`text-display-b ${styles.gameTag}`}>{round.tag}</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+      
+      {/* Footer / Info */}
+      <footer className={styles.footer}>
+        <p className={styles.footerNote}>
+          Start time, submission window, and timezone are unconfirmed. Dates will be announced by the organizers.
         </p>
       </footer>
-    </div>
+    </main>
   );
 }
