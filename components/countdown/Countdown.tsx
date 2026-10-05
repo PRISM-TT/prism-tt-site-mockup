@@ -51,6 +51,7 @@ export function Countdown({
       )}
       <div
         className={`${styles.line} ${upcoming ? styles.fourGroups : styles.threeGroups}`}
+        data-clock-line
         role="timer"
         aria-label={
           clock
@@ -59,8 +60,8 @@ export function Countdown({
         }
       >
         {groups.map(({ unit, value }, index) => (
-          <div key={unit} className={styles.group}>
-            <span className={styles.value} aria-hidden="true">
+          <div key={unit} data-unit={unit} className={styles.group}>
+            <span data-clock-value className={styles.value} aria-hidden="true">
               {(value === undefined ? "--" : String(value).padStart(2, "0"))
                 .split("")
                 .map((digit, digitIndex) => (
@@ -71,9 +72,9 @@ export function Countdown({
                   </span>
                 ))}
             </span>
-            <span className={styles.unit}>{unit}</span>
+            <span data-clock-unit className={styles.unit}>{unit}</span>
             {index < groups.length - 1 && (
-              <span className={styles.colon} aria-hidden="true">
+              <span data-clock-colon className={styles.colon} aria-hidden="true">
                 :
               </span>
             )}

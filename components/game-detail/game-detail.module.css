@@ -189,3 +189,9 @@
     padding: 24px;
   }
 }
+
+.symbol svg {
+  width: 65%;
+  height: 65%;
+  max-width: 190px;
+}

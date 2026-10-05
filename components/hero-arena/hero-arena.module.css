@@ -1,0 +1,195 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 64px 48px;
+  border: 0;
+  background: transparent;
+  color: var(--prism-text);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.dialog[open] {
+  display: flex;
+}
+.dialog::backdrop {
+  background: #08090bbd;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: backdrop-in 300ms ease both;
+}
+.scene {
+  width: min(100%, 1040px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(210px, 300px) minmax(0, 1fr);
+  gap: clamp(48px, 8vw, 120px);
+  align-items: center;
+  pointer-events: none;
+}
+.cardSlot {
+  width: 100%;
+  aspect-ratio: 7 / 10;
+  pointer-events: auto;
+}
+.flyingCard {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 210px;
+  height: 300px;
+  transform-origin: center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  will-change: transform;
+}
+.front,
+.back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.back {
+  transform: rotateY(180deg);
+}
+.details {
+  position: relative;
+  padding: 32px 0;
+  pointer-events: auto;
+  animation: details-in 450ms 240ms ease both;
+}
+.close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--prism-border);
+  background: var(--prism-bg);
+  font-size: 26px;
+  line-height: 1;
+  transition: border-color 180ms, color 180ms;
+}
+.close:hover {
+  border-color: var(--game-color);
+  color: var(--game-color);
+}
+.eyebrow {
+  margin: 0 55px 20px 0;
+  color: var(--game-color);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.details h2 {
+  margin: 0 0 16px;
+  color: var(--game-color);
+  font-size: clamp(48px, 6vw, 76px);
+  line-height: 1;
+}
+.tagline {
+  margin: 0 0 16px;
+  font-size: 20px;
+  letter-spacing: -.035em;
+}
+.description {
+  margin: 0;
+  color: var(--prism-text-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.rules {
+  list-style: none;
+  margin: 26px 0;
+  padding: 0;
+  border-top: 1px solid var(--prism-border);
+}
+.rules li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--prism-border);
+}
+.rules h3 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.rules p {
+  margin: 0;
+  color: var(--prism-text-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 32px;
+  padding: 14px 0;
+  color: var(--game-color);
+  font-size: 12px;
+  text-decoration: none;
+}
+.link:hover {
+  text-decoration: underline;
+}
+.closing .details {
+  animation: details-out 180ms ease both;
+  pointer-events: none;
+}
+.closing::backdrop {
+  animation: backdrop-out 650ms ease both;
+}
+@keyframes details-in {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes details-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes backdrop-in {
+  from { background: #08090b00; backdrop-filter: blur(0); }
+  to { background: #08090bbd; backdrop-filter: blur(12px); }
+}
+@keyframes backdrop-out {
+  from { background: #08090bbd; backdrop-filter: blur(12px); }
+  to { background: #08090b00; backdrop-filter: blur(0); }
+}
+@media (max-width: 700px) {
+  .dialog {
+    padding: 32px 24px;
+  }
+  .scene {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    max-width: 440px;
+  }
+  .cardSlot {
+    width: 140px;
+    justify-self: center;
+  }
+  .details {
+    padding-top: 16px;
+  }
+  .details h2 {
+    font-size: 48px;
+  }
+  .tagline {
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .details,
+  .dialog::backdrop {
+    animation: none;
+  }
+}

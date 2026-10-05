@@ -1,4 +1,4 @@
-/* PRISM display faces with the organizer-requested cyberpunk arena palette. */
+/* Chroma display faces with the organizer-requested cyberpunk arena palette. */
 @font-face {
   font-family: "Heal the Web";
   src: url("/fonts/HealTheWebA-Regular.otf") format("opentype");
@@ -16,7 +16,7 @@
 }
 
 :root {
-  /* PRISM foundation, adapted for Triad Tactics. */
+  /* Chroma foundation, adapted for Triad Tactics. */
   --prism-bg: #08090b;
   --prism-surface: #101116;
   --prism-text: #f6f4ef;
@@ -31,7 +31,7 @@
   --violet: #bf5af2;
 
   /* Display stacks: authorized Heal the Web faces first, documented
-   * system fallback second (PRISM-DESIGN-SPEC.md §4). */
+   * system fallback second (Chroma-DESIGN-SPEC.md §4). */
   --font-display:
     "Heal the Web", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display-b:
@@ -83,7 +83,7 @@ a {
   color: inherit;
 }
 
-/* Keep selected text white against the PRISM pink highlight. */
+/* Keep selected text white against the Chroma pink highlight. */
 ::selection {
   background-color: var(--prism-accent);
   color: #fff;
@@ -267,4 +267,28 @@ input:focus {
   textarea {
     font-size: 16px !important;
   } /* Prevent iOS focus zoom. */
+}
+
+/* Only the hero fan is interactive; compact illustrations stay decorative. */
+.arena-card-trigger {
+  cursor: pointer;
+  outline: none;
+}
+.arena-card-hover {
+  transition: transform 220ms cubic-bezier(.2, .8, .2, 1);
+}
+.arena-card-trigger:focus-visible .arena-card-hover {
+  transform: translateY(-10px);
+  outline: 2px solid var(--prism-text);
+  outline-offset: 5px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .arena-card-trigger:hover .arena-card-hover {
+    transform: translateY(-10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arena-card-trigger .arena-card-hover {
+    transform: none;
+  }
 }

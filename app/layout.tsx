@@ -4,7 +4,7 @@ import "./globals.css";
 import { SiteMotion } from "@/components/site-motion/SiteMotion";
 
 /*
- * VERIFIED PRISM body/mono stack: the live site loads Geist (sans) and
+ * VERIFIED Chroma body/mono stack: the live site loads Geist (sans) and
  * JetBrains Mono (mono) via next/font. This scaffold already wires the
  * Geist pair; JetBrains Mono / Instrument Sans loaders are deferred until
  * mono/body text is actually implemented (no unused font payloads).
@@ -24,7 +24,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Triad Tactics: AI Game Arena",
   description:
-    "Official event website for Triad Tactics: AI Game Arena, organized by PRISM, the Computing & AI Student Club.",
+    "Official event website for Triad Tactics: AI Game Arena, organized by Chroma, the Computing & AI Student Club.",
 };
 
 /* VERIFIED live-site chrome: theme-color #000000, dark color-scheme. */

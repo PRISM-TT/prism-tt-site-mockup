@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { HomeNav } from "@/components/home-nav";
-import { Countdown } from "@/components/countdown";
+import { ReverseSymbol } from "@/components/reverse-symbol";
 import { TimerStage } from "@/components/timer-stage/TimerStage";
-import { ArenaArt } from "@/components/arena-art";
+import { HeroArena } from "@/components/hero-arena/HeroArena";
 import styles from "./page.module.css";
 
 const games = [
@@ -11,7 +11,7 @@ const games = [
     type: "Machine learning",
     code: "ML",
     href: "/uno",
-    icon: "+4",
+    icon: "reverse",
     className: styles.uno,
     copy: "Read the hand. Learn the play. Build a model that knows when to change the game.",
   },
@@ -44,10 +44,6 @@ export default function Home() {
         <main id="arena" className={styles.main}>
           <section className={styles.hero} aria-labelledby="event-title">
             <div className={styles.heroCopy} data-reveal>
-              <p className="eyebrow">
-                <span className="status-dot" /> PRISM PRESENTS{" "}
-                <span className={styles.eyebrowDivider}>/</span> TECHTATVA 2026
-              </p>
               <h1 id="event-title" className={`text-display ${styles.title}`}>
                 TRIAD
                 <br />
@@ -75,7 +71,7 @@ export default function Home() {
               </p>
             </div>
             <div className={styles.visual} data-arena-reveal>
-              <ArenaArt />
+              <HeroArena />
               <div className={styles.artCaption}>
                 <span className="status-dot" /> THREE GAMES. ONE ARENA.
                 <span className={styles.artCaptionRight}>[ TT_26 ]</span>
@@ -87,7 +83,6 @@ export default function Home() {
             className={styles.eventBar}
             aria-label="Event schedule"
           >
-            <Countdown />
             <div className={styles.schedule}>
               <span className="eyebrow">START / IST</span>
               <p>
@@ -135,7 +130,7 @@ export default function Home() {
                     <span className={styles.gameCode}>{game.code}</span>
                   </div>
                   <div className={styles.gameSymbol} aria-hidden="true">
-                    {game.icon}
+                    {game.icon === "reverse" ? <ReverseSymbol /> : game.icon}
                   </div>
                   <div className={styles.gameName}>
                     <h3 className="text-display">{game.name}</h3>
@@ -215,7 +210,7 @@ export default function Home() {
         </main>
         <footer className="site-footer">
           <Link href="/" className="footer-brand">
-            TRIAD TACTICS<span>BY PRISM</span>
+            TRIAD TACTICS<span>BY Chroma</span>
           </Link>
           <span>TECHTATVA 2026 · AI GAME ARENA</span>
           <Link href="/teams">Meet the teams ↗</Link>

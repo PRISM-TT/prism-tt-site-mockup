@@ -1,7 +1,7 @@
 export const games = {
   uno: {
     name: "UNO",
-    symbol: "+4",
+    symbol: "reverse",
     mode: "Machine learning",
     code: "ML",
     accent: "cyan",

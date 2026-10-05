@@ -6,12 +6,12 @@ This is the official event website for:
 
 **Triad Tactics: AI Game Arena**
 
-The event is organized under **PRISM, the Computing & AI Student Club**.
+The event is organized under **Chroma, the Computing & AI Student Club**.
 
-The website is an extension of the existing PRISM website and must feel like
+The website is an extension of the existing Chroma website and must feel like
 it belongs to the same design family.
 
-The existing PRISM website is the primary visual reference.
+The existing Chroma website is the primary visual reference.
 
 Reference screenshots are stored in:
 
@@ -19,30 +19,30 @@ Reference screenshots are stored in:
 
 The design specification is stored in:
 
-`docs/design/PRISM-DESIGN-SPEC.md`
+`docs/design/Chroma-DESIGN-SPEC.md`
 
 
 ---
 
 # 2. Core Principle
 
-## PRISM-Inspired, Not PRISM-Recreated
+## Chroma-Inspired, Not Chroma-Recreated
 
-The Triad Tactics website belongs to the PRISM visual family, but it is NOT
-a recreation or clone of the PRISM homepage.
+The Triad Tactics website belongs to the Chroma visual family, but it is NOT
+a recreation or clone of the Chroma homepage.
 
-Use PRISM as a visual/design-language reference, not as a page-layout
+Use Chroma as a visual/design-language reference, not as a page-layout
 template.
 
 The event website should feel like it belongs to the same design family as
-PRISM while having its own composition and information architecture
+Chroma while having its own composition and information architecture
 appropriate for an AI game competition.
 
 When making a design decision:
 
-1. Check `docs/design/PRISM-DESIGN-SPEC.md`.
+1. Check `docs/design/Chroma-DESIGN-SPEC.md`.
 2. Check the reference screenshots in `docs/references/`.
-3. Apply the documented PRISM design language to the needs of Triad Tactics.
+3. Apply the documented Chroma design language to the needs of Triad Tactics.
 4. If the answer is still unknown, prefer the simplest implementation
    consistent with the established visual language.
 5. Do not invent elaborate visual patterns just to fill space.
@@ -51,20 +51,20 @@ When making a design decision:
 
 The intended result is:
 
-> PRISM's visual language applied to an AI game competition.
+> Chroma's visual language applied to an AI game competition.
 
 NOT:
 
-> PRISM's homepage with the content replaced.
+> Chroma's homepage with the content replaced.
 
 
 ---
 
 # 3. Design Rules
 
-PRISM is the visual source of truth for the **design language**.
+Chroma is the visual source of truth for the **design language**.
 
-Inherit from PRISM:
+Inherit from Chroma:
 
 - color system
 - typography character
@@ -81,7 +81,7 @@ Inherit from PRISM:
 - responsive design principles
 - visual restraint
 
-Do NOT copy from the PRISM homepage:
+Do NOT copy from the Chroma homepage:
 
 - exact homepage layout
 - exact section arrangement
@@ -89,7 +89,7 @@ Do NOT copy from the PRISM homepage:
 - exact navigation structure
 - red/pink dot-grid or canvas
 - Shannon quote
-- PRISM-specific decorative elements
+- Chroma-specific decorative elements
 - exact homepage composition
 
 The event's information architecture and composition must be designed
@@ -98,21 +98,21 @@ specifically for Triad Tactics.
 The three games, competition format, teams, event status, and 24-hour
 development period should determine the event website's hierarchy.
 
-Do not force the event into PRISM's existing homepage structure.
+Do not force the event into Chroma's existing homepage structure.
 
 ## Composition
 
-PRISM's visual language does not require every Triad Tactics page to use
-the same composition as the PRISM homepage.
+Chroma's visual language does not require every Triad Tactics page to use
+the same composition as the Chroma homepage.
 
 Choose layouts based on the content and purpose of each event page.
 
 Asymmetric layouts, large typography, whitespace, lists, borders, and other
-PRISM-inspired techniques may be used when they improve the event's
+Chroma-inspired techniques may be used when they improve the event's
 information hierarchy.
 
 Do not add empty space, decorative elements, or split-screen regions merely
-because they exist on the PRISM homepage.
+because they exist on the Chroma homepage.
 
 Every major visual region should have a clear purpose.
 
@@ -121,7 +121,7 @@ Every major visual region should have a clear purpose.
 The website must NOT look like a generic AI hackathon, SaaS dashboard,
 startup landing page, or "AI-themed" website.
 
-Do NOT introduce these unless they are explicitly justified by the PRISM
+Do NOT introduce these unless they are explicitly justified by the Chroma
 design language or the needs of the event:
 
 - gradients
@@ -156,11 +156,11 @@ It does NOT mean:
 
 # 4. Typography
 
-Never guess the PRISM font.
+Never guess the Chroma font.
 
 Use the font information documented in:
 
-`docs/design/PRISM-DESIGN-SPEC.md`
+`docs/design/Chroma-DESIGN-SPEC.md`
 
 If the font has not been verified, do not substitute a random "similar" font
 without explicitly stating that it is a temporary implementation.
@@ -175,7 +175,7 @@ Do not independently choose:
 - arbitrary letter spacing
 - arbitrary text transforms
 
-If a verified PRISM font is identified but its licensing or authorization
+If a verified Chroma font is identified but its licensing or authorization
 for this project is unresolved:
 
 - do not copy or vendor the font without authorization
@@ -597,7 +597,7 @@ Everything else on the avoid list still applies.
 - UNO-style cards in the backdrop may use thin red, blue, green and yellow outlines
   (outlines only, low alpha, no fills, try glow). Joker cards may be added to the card mix.
   - A one-time intro may run on first load of the home page (once per browser session): a black
-  full-window overlay with "PRISM PRESENTS" and "TRIAD TACTICS" for about 1 second, then ONE soft
+  full-window overlay with "Chroma PRESENTS" and "TRIAD TACTICS" for about 1 second, then ONE soft
   solid-colour flash (no gradients or glow, peak opacity 0.85, under 400ms), then the backdrop
   shapes briefly speed up and settle. Skipped when prefers-reduced-motion is set, and skippable
   by click or key. Page scroll is locked only while it runs.
@@ -605,7 +605,7 @@ Everything else on the avoid list still applies.
   details appear below it on scroll; the nav row may be sticky with a solid black background.
 
   ## Owner-approved pages
-- Pages /register, /sign-in, /teams and /join-team may be built as front-end shells in the PRISM
+- Pages /register, /sign-in, /teams and /join-team may be built as front-end shells in the Chroma
   style. There is NO working backend yet: submission is not wired to anything and must say so
   honestly. Sign-in by registered name (not team name) is the owner's intended flow; the
   verification method is still undecided. No auth libraries, no invented endpoints, no personal

@@ -37,7 +37,7 @@ export default function TeamsPage() {
       </main>
       <footer className="site-footer">
         <Link href="/" className="footer-brand">
-          TRIAD TACTICS<span>BY PRISM</span>
+          TRIAD TACTICS<span>BY Chroma</span>
         </Link>
         <span>TECHTATVA 2026 · AI GAME ARENA</span>
         <Link href="/join-team">Join a team ↗</Link>

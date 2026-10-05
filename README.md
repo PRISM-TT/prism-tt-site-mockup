@@ -1,6 +1,6 @@
 # Triad Tactics: AI Game Arena
 
-Event website for Triad Tactics (TechTatva 2026 · Chroma), organized by PRISM.
+Event website for Triad Tactics (TechTatva 2026 · Chroma), organized by Chroma.
 
 ## Local preview
 

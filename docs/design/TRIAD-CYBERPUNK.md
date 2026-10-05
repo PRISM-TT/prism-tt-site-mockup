@@ -1,6 +1,6 @@
 # Triad Tactics — arena direction
 
-The October 5, 2026 organizer brief requests a cyberpunk redesign, overriding the earlier homepage composition constraints. Preserve the verified PRISM display fonts and square geometry.
+The October 5, 2026 organizer brief requests a cyberpunk redesign, overriding the earlier homepage composition constraints. Preserve the verified Chroma display fonts and square geometry.
 
 The subject is model-versus-model competition across UNO, Bluff, and Chess. The audience is participants building their own models and harnesses; the homepage explains the competition and leads them to a team.
 
@@ -8,7 +8,7 @@ The subject is model-versus-model competition across UNO, Bluff, and Chess. The 
 
 - Carbon: `#08090b` — page.
 - Chalk: `#f6f4ef` — primary text.
-- Signal pink: `#ff0080` — PRISM identity and main action.
+- Signal pink: `#ff0080` — Chroma identity and main action.
 - Electric cyan: `#00ffff` — UNO and timer status.
 - Ultraviolet: `#bf5af2` — Chess labels.
 - Slate: `#92929e` — supporting text.
@@ -29,7 +29,7 @@ UNO / ML                       Bluff / ML               Chess / LLM
 team invitation                assemble → build → compete
 ```
 
-The signature is a code-native SVG arrangement of three game pieces: a cyan +4 card, a pink spade card, and a knight with a chessboard. This replaces an initially considered generic wireframe arena with objects specific to this event. Keep movement limited to a slow lift on the front card; respect reduced motion. Surrounding pages use restrained outlines and the same palette.
+The signature is a code-native SVG arrangement of three game pieces: a cyan reverse card, a pink spade card, and a knight with a chessboard. This replaces an initially considered generic wireframe arena with objects specific to this event. Keep movement limited to a slow lift on the front card; respect reduced motion. Surrounding pages use restrained outlines and the same palette.
 
 ## Prototype boundaries
 

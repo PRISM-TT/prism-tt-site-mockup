@@ -6,7 +6,7 @@ import styles from "./reveal.module.css";
 
 /*
  * Reveal — JS-driven entrance (opacity 0 + translateY 12px → visible).
- * Mirrors the verified live-PRISM reveal behavior. Content stays visible
+ * Mirrors the verified live-Chroma reveal behavior. Content stays visible
  * when JS is disabled (hidden state is only applied inside the effect);
  * no animation under prefers-reduced-motion. Above-fold content appears
  * instantly (observer fires before first repaint of the hidden state);

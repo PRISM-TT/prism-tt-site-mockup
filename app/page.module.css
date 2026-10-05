@@ -93,10 +93,9 @@
   border-top: 1px solid var(--prism-border);
   border-bottom: 1px solid var(--prism-border);
   display: grid;
-  grid-template-columns: 1.65fr 1fr 0.9fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 36px;
 }
-.schedule,
 .duration {
   padding-left: 38px;
   border-left: 1px solid var(--prism-border);
@@ -343,10 +342,6 @@
   }
   .eventBar {
     gap: 20px;
-    grid-template-columns: 1.7fr 1fr;
-  }
-  .duration {
-    display: none;
   }
   .gameCard {
     padding: 20px 18px 0;
@@ -379,18 +374,15 @@
     margin: 12px auto 0;
   }
   .eventBar {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
-  .schedule {
-    padding: 22px 0 0;
-    border-left: 0;
-    border-top: 1px solid var(--prism-border);
+  .duration {
+    padding-left: 20px;
   }
   .schedule p {
-    display: inline-block;
-    margin: 0 16px;
-    font-size: 20px;
+    margin: 8px 0 4px;
+    font-size: 22px;
   }
   .scheduleTime {
     font-size: 8px;
@@ -480,4 +472,9 @@
   .gameCard:hover .gameName > span {
     transform: translate(3px, -3px);
   }
+}
+
+.gameSymbol svg {
+  width: 76px;
+  height: 76px;
 }

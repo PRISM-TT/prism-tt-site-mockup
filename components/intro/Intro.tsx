@@ -5,7 +5,7 @@ import styles from './intro.module.css';
 
 /*
  * Intro — one-time first-load overlay (approved exception, see AGENTS.md).
- * Black full-window overlay: "PRISM PRESENTS" + "TRIAD TACTICS" fade in,
+ * Black full-window overlay: "Chroma PRESENTS" + "TRIAD TACTICS" fade in,
  * hold, fade out, then ONE solid white flash (black removed at the peak
  * so the swap is hidden) and a "tt:intro-burst" event for the backdrop.
  * Once per browser session (sessionStorage, written at finish/skip only);
@@ -121,7 +121,7 @@ export function Intro() {
           <p
             className={`${styles.kicker} ${textOn ? styles.on : ''}`}
           >
-            PRISM PRESENTS
+            Chroma PRESENTS
           </p>
           <p
             className={`text-display ${styles.wordmark} ${textOn ? styles.on : ''}`}

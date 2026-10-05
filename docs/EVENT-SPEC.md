@@ -1,7 +1,7 @@
 # Triad Tactics: AI Game Arena — Event Specification
 
-> Purpose: separate event/product requirements from the PRISM visual design
-> specification (`docs/design/PRISM-DESIGN-SPEC.md`). Design questions go there;
+> Purpose: separate event/product requirements from the Chroma visual design
+> specification (`docs/design/Chroma-DESIGN-SPEC.md`). Design questions go there;
 > event-fact questions go here.
 >
 > Authoritative sources for event facts:
@@ -22,9 +22,9 @@
 * `FACT (rulebook)` Format: a **three-round AI competition** — teams develop and
   submit machine-learning models or fine-tuned language models that compete
   under a standardized evaluation harness.
-* `FACT (AGENTS.md)` Organizer: **PRISM, the Computing & AI Student Club**.
+* `FACT (AGENTS.md)` Organizer: **Chroma, the Computing & AI Student Club**.
 * `FACT (AGENTS.md)` This site is the official event website and must feel like
-  an extension of the existing PRISM website (AGENTS.md §1–2).
+  an extension of the existing Chroma website (AGENTS.md §1–2).
 * `CONFIRMED (organizer, October 5, 2026)` The 24-hour event starts October 14, 2026 at 1:00 pm IST and ends October 15, 2026 at 1:00 pm IST. Per-round schedules remain unconfirmed.
 * `UNKNOWN` Registration window (open/close deadlines).
 * `CONFIRMED (organizer context)` Display timezone: IST (Asia/Kolkata, UTC+05:30).

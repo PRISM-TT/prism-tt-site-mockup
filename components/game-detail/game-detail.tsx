@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HomeNav } from "@/components/home-nav";
+import { ReverseSymbol } from "@/components/reverse-symbol";
 import { games, type GameId } from "@/lib/games";
 import styles from "./game-detail.module.css";
 
@@ -26,7 +27,7 @@ export function GameDetail({ gameId }: { gameId: GameId }) {
             </Link>
           </div>
           <div className={styles.symbol} aria-hidden="true">
-            {game.symbol}
+            {gameId === "uno" ? <ReverseSymbol /> : game.symbol}
           </div>
         </header>
         <div className={styles.meta}>

@@ -14,7 +14,7 @@ export function HomeNav({
 }) {
   const path = usePathname();
   return (
-    <header className={`${styles.header} ${sticky ? styles.sticky : ""}`}>
+    <header data-home-header className={`${styles.header} ${sticky ? styles.sticky : ""}`}>
       <nav className={styles.nav} aria-label="Primary">
         <Link
           href={path === "/" ? "#top" : "/"}
@@ -27,7 +27,7 @@ export function HomeNav({
           <span>
             TRIAD<span className={styles.brandSecond}>TACTICS</span>
           </span>
-          <span className={styles.by}>BY PRISM</span>
+          <span className={styles.by}>BY Chroma</span>
         </Link>
         <div className={styles.headerClock} data-header-clock>
           <Countdown compact />

@@ -1,7 +1,7 @@
-# PRISM Design Spec — Reverse-Engineered from References + Verified Against Live Site
+# Chroma Design Spec — Reverse-Engineered from References + Verified Against Live Site
 
 > Sources of truth:
-> 1. `docs/references/` screenshots of existing PRISM website.
+> 1. `docs/references/` screenshots of existing Chroma website.
 > 2. Live site `https://www.theprism.fyi/` — HTML + CSS inspected 2026-09-16 (`/` and `/blog`).
 > > Scope: Triad Tactics event site must extend this language, not redesign it.
 > > Method: Every bullet is tagged:
@@ -56,7 +56,7 @@
 * `VERIFIED` Dot-field implementation: `<canvas class="w-full h-full touch-none" style="cursor:crosshair">` — canvas-based, pointer-interactive (not a static image). Exact render algorithm lives in hashed JS chunks — not inspected.
 * `VERIFIED` Entrance motion exists: inline `opacity:0` + `translateY(12px)` / `translateX(-10px)` / `translateY(30px)` on home blocks and blog sections (JS-driven reveal). Easing/duration tokens not extracted.
 * `VERIFIED` Icons: Lucide (`arrow-up-right`, `arrow-left`, `book-open`, stroke-width 1.5–2) + inline brand SVGs for socials (GitHub/X/Instagram/Bluesky/Mastodon/LinkedIn/mail).
-* `VERIFIED` No top navbar on home; blog uses sticky mini-header with `← PRISM` back link only.
+* `VERIFIED` No top navbar on home; blog uses sticky mini-header with `← Chroma` back link only.
 
 ## 1. Overall Layout / Page Structure
 
@@ -65,7 +65,7 @@
 * `VERIFIED` Mobile stacks vertically with a `h-[25vh]` dot strip on top and `min-h-[75vh]` content below.
 * `OBSERVED` Left column is left-aligned with a consistent left gutter and large top/left padding.
 * `OBSERVED` Vertical stacking with generous whitespace between blocks: header > description > cards / header > quote > nav > socials.
-* `OBSERVED` Blog page has a back link `← PRISM` top-left (verified: sticky header, uppercase display-b, arrow-left icon).
+* `OBSERVED` Blog page has a back link `← Chroma` top-left (verified: sticky header, uppercase display-b, arrow-left icon).
 * `INFERRED` Right decorative panel is persistent across pages, not page-specific (verified on `/` and `/blog`; other routes not checked).
 * `UNKNOWN` Max page width cap (columns are viewport fractions; no container max observed), grid columns, vertical rhythm values.
 * `UNKNOWN` Footer existence (none observed in inspected fragments), header behavior beyond blog sticky bar.
@@ -87,15 +87,15 @@
 * `VERIFIED` Display: `"Heal the Web"` (A) + `"Heal the Web B"` (B), OTF in `/fonts/`, weight 400 only, `font-display: swap`. Fallback `system-ui, sans-serif`.
 * `VERIFIED` Sans/mono/body: Geist, JetBrains Mono, Instrument Sans via `next/font`.
 * `VERIFIED` Tags/metadata/CLOSED/support use `text-display-b` or `font-mono` — the "micro-label face" is Display-B or JetBrains Mono, not a third display family.
-* `UNKNOWN` Font license/redistribution terms for HealTheWeb OTFs — do NOT copy `/fonts/*` into this repo without verifying. Verify sourcefoundry/license with PRISM maintainers.
+* `UNKNOWN` Font license/redistribution terms for HealTheWeb OTFs — do NOT copy `/fonts/*` into this repo without verifying. Verify sourcefoundry/license with Chroma maintainers.
 
-Temporary rule: do not substitute a lookalike. Until font files + license are cleared, use system sans + explicit `TODO: replace with verified PRISM font` until verified.
+Temporary rule: do not substitute a lookalike. Until font files + license are cleared, use system sans + explicit `TODO: replace with verified Chroma font` until verified.
 
 ## 5. Typography — Weight / Hierarchy
 
 * `VERIFIED` All display usage is weight 400 with size/color/spacing doing the work; letter-spacing −0.01em (display) / +0.02em (display-b).
 * `OBSERVED` Relative hierarchy, largest to smallest:
-  1. Site wordmark `PRISM` / Page title `BLOG` — extra-large, dominant.
+  1. Site wordmark `Chroma` / Page title `BLOG` — extra-large, dominant.
   2. Hero quote — large, multi-line statement.
   3. Card title — medium, two lines max in samples.
   4. Page description / card excerpt — small body.
@@ -104,7 +104,7 @@ Temporary rule: do not substitute a lookalike. Until font files + license are cl
 
 ## 6. Capitalization
 
-* `OBSERVED` ALL CAPS: `PRISM`, `BLOG`, nav items, tags, badge (`CLOSED`).
+* `OBSERVED` ALL CAPS: `Chroma`, `BLOG`, nav items, tags, badge (`CLOSED`).
 * `OBSERVED` Sentence case: hero quote, page description, card titles, card excerpts, support line.
 * `VERIFIED` Tags carry explicit `uppercase`; back-link/nav text is authored uppercase (tracking-widest). Whether all nav uses `uppercase` vs. authored caps not confirmed per element — prefer `uppercase` + tracking for chrome labels when implementing.
 * `UNKNOWN` CSS `text-transform` vs. authored caps for wordmark/headings.
@@ -129,9 +129,9 @@ Temporary rule: do not substitute a lookalike. Until font files + license are cl
 
 ## 10. Navigation
 
-* `VERIFIED` Home nav routes: `/join` (JOIN + CLOSED, `aria-label="JOIN — applications closed"`), `/domains`, `/members`, `/events` (has `data-home-events-vt="home-events"` view-transition marker), `/blog`, external `https://github.com/PRISM-MIT` (CODE), `/showcase`.
+* `VERIFIED` Home nav routes: `/join` (JOIN + CLOSED, `aria-label="JOIN — applications closed"`), `/domains`, `/members`, `/events` (has `data-home-events-vt="home-events"` view-transition marker), `/blog`, external `https://github.com/Chroma-MIT` (CODE), `/showcase`.
 * `OBSERVED` Vertical text nav list, one item per line with `↗` arrow icons.
-* `VERIFIED` Destinations above; social URLs: github `theprismfyi`, x `theprismfyi`, instagram `theprismfyi`, bsky `theprism.fyi`, mastodon `mastodon.social/@theprismfyi`, linkedin `company/theprismfyi`, mail `prism.mit@manipal.edu`. Note CODE points to `github.com/PRISM-MIT` while social icon points to `github.com/theprismfyi` — discrepancy recorded, not resolved.
+* `VERIFIED` Destinations above; social URLs: github `theprismfyi`, x `theprismfyi`, instagram `theprismfyi`, bsky `theprism.fyi`, mastodon `mastodon.social/@theprismfyi`, linkedin `company/theprismfyi`, mail `prism.mit@manipal.edu`. Note CODE points to `github.com/Chroma-MIT` while social icon points to `github.com/theprismfyi` — discrepancy recorded, not resolved.
 * `UNKNOWN` Active state, mobile nav (none observed — home nav is in normal flow), full IA beyond these 7 items.
 
 ## 11. Links / Buttons
@@ -177,10 +177,10 @@ Gradients (static), glassmorphism (except the one verified sticky-header `bg-bla
 1. Screenshots suggested "no gradients": live cards include a 5%-opacity accent gradient wash visible only on hover. Static screenshots could not show it.
 2. Screenshots suggested "no glass": blog sticky header uses `bg-black/90 backdrop-blur-md`. Scoped to that bar only.
 3. Home dot-field proportion reads ~45% in screenshots but measures `w-[55%]` in live HTML (content `lg:w-[45%]`); blog mirrors to 55/45. Treat proportions as per-page.
-4. CODE link → `github.com/PRISM-MIT`, but footer social GitHub → `github.com/theprismfyi`. Both verified in same HTML snapshot; ask maintainers which is canonical before linking.
+4. CODE link → `github.com/Chroma-MIT`, but footer social GitHub → `github.com/theprismfyi`. Both verified in same HTML snapshot; ask maintainers which is canonical before linking.
 5. Screenshots are static: entrance animations, hover accent bar, underline reveals, and canvas interactivity all exist live but are invisible in stills.
 
-## 19. What Remains UNKNOWN — Verify from PRISM Source/Maintainers
+## 19. What Remains UNKNOWN — Verify from Chroma Source/Maintainers
 
 1. HealTheWeb font license + canonical acquisition (do not vendor OTFs yet).
 2. Dot-field algorithm + config (density, radius mapping, pointer physics, accent usage, reduced-motion).
@@ -190,4 +190,4 @@ Gradients (static), glassmorphism (except the one verified sticky-header `bg-bla
 6. Breakpoint behavior details, narrow-screen nav, canvas resize/DPR.
 7. Favicon/OG assets, RSS, analytics/telemetry, SEO conventions.
 
-  > Rule for Triad Tactics: if not in this spec or references, implement the simplest flat black/white/gray + single pink accent version consistent with above, and flag as `TODO: verify against PRISM source`.
+  > Rule for Triad Tactics: if not in this spec or references, implement the simplest flat black/white/gray + single pink accent version consistent with above, and flag as `TODO: verify against Chroma source`.

@@ -144,7 +144,7 @@
     font-size: clamp(70px, 23vw, 120px);
   }
   .hero .fourGroups .colon {
-    display: none;
+    opacity: 0;
   }
   .hero .group {
     gap: 13px;
@@ -225,4 +225,27 @@
   .compact .value {
     font-size: 12px;
   }
+}
+
+/* Seconds stay white on selection; the other clock groups use black. */
+.group:not([data-unit="sec"])::selection,
+.group:not([data-unit="sec"]) *::selection {
+  color: #000;
+}
+
+/* Both clock sizes share glyphs so the scroll handoff has no font jump. */
+.compact .value {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.compact .colon {
+  font-family: var(--font-display);
+  line-height: 1;
+}
+.hero .digitSlot,
+.compact .digitSlot {
+  width: 0.62em;
+  text-align: center;
 }

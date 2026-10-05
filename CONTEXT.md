@@ -7,13 +7,13 @@ and the code disagree, trust the code.
 ## 1. What this is
 
 Official event website for **Triad Tactics: AI Game Arena** (TechTatva 2026 ·
-Chroma), organized by **PRISM, the Computing & AI Student Club**. A three-round
+Chroma), organized by **Chroma, the Computing & AI Student Club**. A three-round
 AI competition: teams build ML models / fine-tuned LLMs that compete
 model-vs-model under a standardized evaluation harness.
 
 Project rules: `AGENTS.md` (read before touching anything).
 Event facts: `docs/EVENT-SPEC.md` + `docs/TechTatva_AI_Game_Arena_Rulebook.pdf`.
-Visual language: `docs/design/PRISM-DESIGN-SPEC.md` + `docs/references/`.
+Visual language: `docs/design/Chroma-DESIGN-SPEC.md` + `docs/references/`.
 
 ## 2. Tech stack (actual)
 
@@ -33,7 +33,7 @@ app/
                     renders children directly (no shared nav/shell by design)
   page.tsx          Homepage — Server Component, zero client JS
   page.module.css   All homepage styles
-  globals.css       PRISM tokens, @font-face faces, utilities, selection/focus
+  globals.css       Chroma tokens, @font-face faces, utilities, selection/focus
   favicon.ico
 components/
   countdown/        EMPTY directory — leftover scaffolding, no code. See §9.
@@ -43,8 +43,8 @@ public/
 docs/
   EVENT-SPEC.md                          Structured event spec (FACT/INFERRED/UNKNOWN tagged)
   TechTatva_AI_Game_Arena_Rulebook.pdf   Authoritative rulebook
-  design/PRISM-DESIGN-SPEC.md            Visual spec, verified vs live site
-  references/                            2 PRISM homepage screenshots (reference only)
+  design/Chroma-DESIGN-SPEC.md            Visual spec, verified vs live site
+  references/                            2 Chroma homepage screenshots (reference only)
 .agents/skills/     Vendored agent skills (frontend-design, vercel-react-best-practices)
 next.config.ts      Minimal — only disables the dev indicator overlay
 ```
@@ -64,8 +64,8 @@ next.config.ts      Minimal — only disables the dev indicator overlay
 | `--prism-radius` | `0` | Square corners are a token, not an accident |
 
 **No cyan.** A `--prism-accent-secondary: #00ffff` was added once, then fully
-reverted. Note: the upstream PRISM spec documents a `--domain-ai: #0ff` domain
-accent — that is upstream PRISM vocabulary, **not** approved for this site.
+reverted. Note: the upstream Chroma spec documents a `--domain-ai: #0ff` domain
+accent — that is upstream Chroma vocabulary, **not** approved for this site.
 Dark-only; `color-scheme: dark`.
 
 ## 5. Typography (actual)
@@ -81,7 +81,7 @@ Dark-only; `color-scheme: dark`.
 
 ## 6. Homepage (current, `app/page.tsx` — Server Component)
 
-1. **Hero**: eyebrow (`PRISM · TECHTATVA 2026 · CHROMA`), title, one-paragraph
+1. **Hero**: eyebrow (`Chroma · TECHTATVA 2026 · CHROMA`), title, one-paragraph
    lede, metadata strip (`Rounds: Bluff · Uno · Chess` / `Team size: 1–5` /
    `Window: 24 HOURS` / `Status: EVENT TIME TBA`) between top/bottom horizontal
    rules, no vertical dividers.
@@ -153,7 +153,7 @@ Not a code bug — ignore or disable the extension.
 - Inspect current code before editing; repo beats memory and old docs.
 - `AGENTS.md` is binding: no invented dates/prices/URLs/names/rules; TBA or TODO.
 - Keep changes focused; no unrelated cleanup, no broad formatting changes.
-- Never modify `AGENTS.md`, `EVENT-SPEC.md`, `PRISM-DESIGN-SPEC.md`, or the
+- Never modify `AGENTS.md`, `EVENT-SPEC.md`, `Chroma-DESIGN-SPEC.md`, or the
   rulebook PDF during feature work.
 - Preserve tokens, fonts, and settled visual decisions; check §9 before adding
   any effect, color, or animation.
@@ -173,8 +173,8 @@ Not a code bug — ignore or disable the extension.
 
 ## 14. Current status (per repository)
 
-- **Completed**: PRISM token/foundation, Heal the Web wiring, homepage
-  composition + copy, specs (`EVENT-SPEC.md`, `PRISM-DESIGN-SPEC.md`), README.
+- **Completed**: Chroma token/foundation, Heal the Web wiring, homepage
+  composition + copy, specs (`EVENT-SPEC.md`, `Chroma-DESIGN-SPEC.md`), README.
 - **In progress (uncommitted)**: metadata-row divider removal
   (`app/page.module.css`), Motion dependency (`package.json`, `bun.lock`).
 - **Planned**: games pages → rules → leaderboard UI → backend/API contract →
