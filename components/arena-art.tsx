@@ -28,6 +28,17 @@ export function ArenaArt({
     },
   } : {};
 
+  // Hover motion must never move the geometry used for pointer hit testing.
+  const hitArea = onSelect ? (
+    <path
+      data-arena-hit-area
+      d="M0 14 14 0h180l16 16v270l-14 14H16L0 284Z"
+      fill="transparent"
+      pointerEvents="all"
+      aria-hidden="true"
+    />
+  ) : null;
+
   return (
     <svg
       viewBox="0 0 560 520"
@@ -66,6 +77,7 @@ export function ArenaArt({
             <ArenaCardFace game="bluff" />
           </g>
         </g>
+        {hitArea}
       </g>
       <g transform="translate(303 143) rotate(15 105 150)" {...cardProps("chess")}>
         <g className="art-card art-chess">
@@ -73,6 +85,7 @@ export function ArenaArt({
             <ArenaCardFace game="chess" />
           </g>
         </g>
+        {hitArea}
       </g>
       <g transform="translate(174 76) rotate(-3 105 150)" {...cardProps("uno")}>
         <g className="art-card art-uno">
@@ -80,6 +93,7 @@ export function ArenaArt({
             <ArenaCardFace game="uno" />
           </g>
         </g>
+        {hitArea}
       </g>
       <path
         d="M52 69H25v27M515 69h27v27M25 433v27h27M542 433v27h-27"

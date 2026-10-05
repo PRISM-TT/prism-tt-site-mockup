@@ -274,6 +274,10 @@ input:focus {
   cursor: pointer;
   outline: none;
 }
+/* Painted faces move; transparent stationary hit areas own all pointer input. */
+.arena-card-trigger .art-card {
+  pointer-events: none;
+}
 .arena-card-hover {
   transition: transform 220ms cubic-bezier(.2, .8, .2, 1);
 }
