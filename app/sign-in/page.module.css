@@ -1,149 +1,217 @@
-/*
- * Sign in — PRISM shell: black, thin rules, square corners, tokens only.
- * Clears the fixed HomeNav (taller once it wraps at 900px).
- */
-
 .page {
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  padding: calc(clamp(1.5rem, 4vw, 4rem) + 3.5rem) clamp(1.5rem, 4vw, 4rem)
-    clamp(1.5rem, 4vw, 4rem);
-  /* Transparent so the layout-level HeroBackdrop shows through. */
-  background-color: transparent;
+  max-width: 1440px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  min-height: calc(100vh - 86px);
 }
-
-.header {
-  margin-top: 2.75rem;
-  max-width: 44rem;
+.side {
+  padding: 68px 48px 30px;
+  border-right: 1px solid var(--prism-border);
+  position: relative;
+  overflow: hidden;
 }
-
-.eyebrow {
-  margin: 0 0 1rem;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--prism-text-muted);
-}
-
 .title {
-  margin: 0;
-  font-size: clamp(2.75rem, 7vw, 5rem);
-  line-height: 1;
-  letter-spacing: -0.01em;
-  font-weight: 400;
-  color: var(--prism-text);
+  font-size: clamp(48px, 5.5vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+  margin: 30px 0 20px;
 }
-
-.lede {
-  margin: 1.5rem 0 0;
-  font-size: 1.25rem;
-  line-height: 1.6;
-  letter-spacing: -0.01em;
-  color: var(--prism-text);
-  max-width: 44rem;
+.title span {
+  color: var(--prism-accent);
 }
-
-.note {
-  margin: 1.5rem 0 0;
-  font-size: 0.875rem;
-  line-height: 1.6;
+.sideCopy {
+  font-size: 13px;
+  line-height: 1.8;
   color: var(--prism-text-muted);
-  max-width: 42rem;
 }
-
-.formWrap {
-  margin-top: 2.75rem;
-  max-width: 32rem;
-  border-top: 1px solid var(--prism-border);
-  padding-top: 2rem;
+.art {
+  max-width: 380px;
+  margin: -8px auto -10px;
 }
-
-.field {
+.sideFoot {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 8px;
+  color: var(--prism-text-muted);
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin: 0 0 1.5rem;
-  padding: 0;
-  border: 0;
-}
-
-.label {
-  font-size: 0.75rem;
+  justify-content: space-between;
+  gap: 12px;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--prism-text-muted);
+  border-top: 1px solid var(--prism-border);
+  padding-top: 20px;
 }
-
-.input {
+.sideFoot span {
+  color: var(--cyan);
+}
+.panel {
+  padding: 70px 64px 40px;
   width: 100%;
-  border: 1px solid var(--prism-border);
-  border-radius: 0;
-  background: transparent;
-  padding: 0.75rem 1rem;
-  font-size: 1rem;
-  color: var(--prism-text);
+  align-self: center;
 }
-
-.input::placeholder {
+.back {
+  text-decoration: none;
+  font-size: 10px;
   color: var(--prism-text-muted);
+  display: block;
+  margin-bottom: 46px;
 }
-
-.error {
-  margin: 0;
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--prism-destructive);
+.formTitle {
+  font-size: 40px;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  margin: 14px 0 16px;
 }
-
-.status {
-  margin: 0 0 1.5rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--prism-border);
+.lede {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--prism-text-muted);
+  margin: 0 0 32px;
+  max-width: 330px;
+}
+.field {
+  margin-bottom: 24px;
+}
+.label {
+  font-size: 11px;
+  margin-bottom: 10px;
+  display: block;
+  color: var(--prism-text);
+  font-family: var(--font-geist-sans), sans-serif;
+}
+.input {
+  color: var(--prism-text);
+  background: #101116;
+  border: 1px solid #ffffff28;
+  width: 100%;
+  padding: 16px 15px;
+  font-size: 12px;
+  transition: border-color 160ms;
   border-radius: 0;
-  font-size: 0.875rem;
+}
+.input::placeholder {
+  color: #777781;
+}
+.input:focus {
+  border-color: var(--cyan);
+}
+.input[aria-invalid="true"] {
+  border-color: var(--prism-accent);
+}
+.hint {
+  color: var(--prism-text-muted);
+  font-size: 10px;
+  margin: 10px 0;
   line-height: 1.6;
-  color: var(--prism-text);
 }
-
-.submit {
-  border: 1px solid var(--prism-accent);
-  border-radius: 0;
+.passwordWrap {
+  position: relative;
+}
+.passwordWrap input {
+  padding-right: 65px;
+}
+.showPassword {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 6px 2px;
+  border: 0;
   background: transparent;
-  padding: 0.75rem 1.5rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--prism-text);
+  color: var(--prism-text-muted);
+  font-size: 10px;
   cursor: pointer;
 }
-
-.submit:hover {
-  color: var(--prism-accent);
+.error {
+  color: #ff65ad;
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 8px 0;
 }
-
-.swap {
-  margin: 2rem 0 0;
-  font-size: 0.875rem;
+.error:empty {
+  display: none;
+}
+.status {
+  font-size: 11px;
+  color: var(--cyan);
+  line-height: 1.8;
+  margin: 16px 0;
+}
+.status:empty {
+  display: none;
+}
+.submit {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.previewNote {
+  border: 1px solid var(--prism-border);
+  padding: 16px;
+  background: #ffffff02;
+  margin-top: 28px;
+}
+.previewNote > span {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 8px;
   color: var(--prism-text-muted);
+  letter-spacing: 0.07em;
 }
-
-.swapLink {
+.previewNote p {
+  font-size: 10px;
+  line-height: 1.7;
+  color: var(--prism-text-muted);
+  margin: 8px 0 0;
+}
+.swap {
+  font-size: 11px;
+  color: var(--prism-text-muted);
+  border-top: 1px solid var(--prism-border);
+  padding-top: 24px;
+  margin-top: 30px;
+}
+.swap a {
   color: var(--prism-text);
-  text-underline-offset: 4px;
   text-decoration: none;
+  margin-left: 6px;
 }
-
-.swapLink:hover {
+.swap a:hover {
   color: var(--prism-accent);
-  text-decoration: underline;
 }
-
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
+  .side {
+    padding: 55px 30px;
+  }
+  .panel {
+    padding: 55px 36px;
+  }
+}
+@media (max-width: 700px) {
   .page {
-    padding-top: calc(clamp(1.5rem, 4vw, 4rem) + 6.5rem);
+    grid-template-columns: 1fr;
+  }
+  .side {
+    border-right: 0;
+    border-bottom: 1px solid var(--prism-border);
+    padding: 34px 20px;
+  }
+  .title {
+    font-size: 58px;
+    margin: 22px 0 16px;
+  }
+  .art {
+    display: none;
+  }
+  .sideFoot {
+    margin-top: 24px;
+  }
+  .panel {
+    padding: 35px 20px 50px;
+  }
+  .back {
+    margin-bottom: 28px;
+  }
+  .formTitle {
+    font-size: 36px;
   }
 }

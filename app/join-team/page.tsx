@@ -1,41 +1,70 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { HomeNav } from '@/components/home-nav';
-import styles from './page.module.css';
+import Link from "next/link";
+import { HomeNav } from "@/components/home-nav";
+import { JoinTeamForm } from "@/components/join-team-form/JoinTeamForm";
+import { ArenaArt } from "@/components/arena-art";
+import styles from "@/app/sign-in/page.module.css";
 
-export const metadata: Metadata = {
-  title: 'Join a team · Triad Tactics: AI Game Arena',
-  description:
-    'Join a team for Triad Tactics: AI Game Arena. Front-end shell only — no backend connected.',
-};
-
-export default function JoinTeamPage() {
+export const metadata = { title: "Join a team · Triad Tactics" };
+export default async function JoinTeamPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ team?: string | string[] }>;
+}) {
+  const query = await searchParams;
+  const team = typeof query.team === "string" ? query.team : "";
   return (
     <>
-      <HomeNav alwaysVisible />
-      <div className={styles.page}>
-        <header className={styles.header}>
-          <p className={styles.eyebrow}>Triad Tactics — Join a team</p>
-          <h1 className={`text-display ${styles.title}`}>Join a team</h1>
-        </header>
-        <div className={styles.body}>
-          <p className={styles.facts}>
-            Teams have 1 to 5 participants. One team plays all three rounds.
+      <HomeNav />
+      <main className={styles.page}>
+        <div className={styles.side} data-reveal>
+          <p className="eyebrow">
+            <span className="status-dot" /> YOUR PEOPLE. YOUR PLAY.
           </p>
-          <p className={styles.note}>
-            Team joining opens after registration. How joining works (invite
-            code or request) will be confirmed by the organizers.
+          <h1 className={`text-display ${styles.title}`}>
+            BETTER
+            <br />
+            <span>TOGETHER.</span>
+          </h1>
+          <p className={styles.sideCopy}>
+            One team. Three games. Twenty-four hours.
+            <br />
+            Find your people and build something that plays to win.
           </p>
-          <p className={styles.links}>
-            <Link href="/register" className={styles.textLink}>
-              Register
-            </Link>
-            <Link href="/sign-in" className={styles.textLink}>
-              Sign in
-            </Link>
+          <div className={styles.art}>
+            <ArenaArt compact />
+          </div>
+          <p className={styles.sideFoot}>
+            UNO / ML <span>BLUFF / ML</span> CHESS / LLM
           </p>
         </div>
-      </div>
+        <section
+          data-reveal
+          className={styles.panel}
+          aria-labelledby="join-heading"
+        >
+          <Link href="/teams" className={styles.back}>
+            ← Back to teams
+          </Link>
+          <p className="eyebrow">TEAM ACCESS</p>
+          <h2 id="join-heading" className={styles.formTitle}>
+            Join a team.
+          </h2>
+          <p className={styles.lede}>
+            Enter your team name and the password shared by your teammates.
+          </p>
+          <JoinTeamForm initialTeam={team} />
+          <div className={styles.previewNote}>
+            <span>INTERFACE PREVIEW</span>
+            <p>
+              Team joining is not connected yet. Nothing entered here is saved
+              or sent.
+            </p>
+          </div>
+          <p className={styles.swap}>
+            Have an account? <Link href="/sign-in">Sign in ↗</Link>
+          </p>
+        </section>
+      </main>
     </>
   );
 }

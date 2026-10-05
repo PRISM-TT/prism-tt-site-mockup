@@ -1,150 +1,155 @@
-/*
- * HomeNav — fixed full-width top row, homepage only. Out of flow so it
- * adds no height between the hero and the marquee. Solid black with a
- * thin bottom border, square corners. Hidden on the first screen, fades
- * in past half the viewport height. Inner treatment mirrors
- * components/navbar (wordmark left, links + register as one
- * right-aligned group). Tokens only from globals.css.
- */
-
-.bar {
-  position: fixed;
+.header {
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
   z-index: 30;
+  border-bottom: 1px solid var(--prism-border);
+  background: var(--prism-bg);
+}
+.nav {
+  max-width: 1440px;
+  margin: auto;
+  padding: 24px 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+.brand {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-decoration: none;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  font-weight: 800;
+  line-height: 1.05;
+}
+.mark {
+  color: var(--prism-accent);
+  font-size: 38px;
+  line-height: 1;
+}
+.brandSecond {
+  display: block;
+}
+.by {
+  margin-left: 16px;
+  padding-left: 16px;
+  border-left: 1px solid var(--prism-border);
+  font-family: var(--font-geist-mono), monospace;
+  color: var(--prism-text-muted);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  font-weight: 400;
+}
+.headerClock {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+}
+.actions {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  background: var(--prism-bg);
-  border-bottom: 1px solid var(--prism-border);
-  border-radius: 0;
-  padding: 0.75rem clamp(1.5rem, 4vw, 4rem);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 300ms ease, visibility 300ms ease;
+  gap: 26px;
 }
-
-.visible {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.wordmark {
-  font-size: clamp(20px, 2vw, 30px);
-  letter-spacing: 0.04em;
-  color: var(--prism-accent);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
 .links {
   display: flex;
+  gap: 24px;
   align-items: center;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 1.25rem;
-  margin: 0 0 0 auto;
-}
-
-.link {
-  font-size: 1rem;
-  letter-spacing: 0.04em;
-  color: var(--prism-text);
-  text-underline-offset: 4px;
-  text-decoration: none;
-  transition: color 300ms;
-}
-
-.link:hover {
-  color: var(--prism-accent);
-  text-decoration: underline;
-}
-
-/* Bordered controls: Register (accent border), Join teams (thin white border). */
-.register {
-  margin-left: 0;
-  border: 1px solid var(--prism-accent);
-  border-radius: 0;
-  background: transparent;
-  padding: 0.45rem 0.75rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
+  font-size: 12px;
   white-space: nowrap;
-  color: var(--prism-text);
+}
+.links a {
+  color: var(--prism-text-muted);
   text-decoration: none;
+  padding: 8px 0;
 }
-
-.register:hover {
-  color: var(--prism-accent);
+.links a:hover,
+.links .active {
+  color: var(--prism-text);
 }
-
-.join {
-  margin-left: 0;
-  border: 1px solid var(--prism-text);
-  border-radius: 0;
-  background: transparent;
-  padding: 0.45rem 0.75rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
+.links .active::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: var(--prism-accent);
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.signIn {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 11px 16px;
+  border: 1px solid var(--prism-border);
+  font-size: 12px;
+  text-decoration: none;
+  transition: border-color 160ms;
   white-space: nowrap;
-  color: var(--prism-text);
-  text-decoration: none;
 }
-
-.join:hover {
+.signIn:hover {
   border-color: var(--prism-accent);
-  color: var(--prism-accent);
 }
-
-@media (max-width: 900px) {
-  .bar {
-    flex-wrap: wrap;
-    gap: 0.75rem 1rem;
+.sticky {
+  position: sticky;
+  top: 0;
+}
+@media (max-width: 1000px) {
+  .nav {
+    padding: 20px 30px;
+    row-gap: 16px;
   }
-
+  .by {
+    display: none;
+  }
+  .actions {
+    display: contents;
+  }
   .links {
-    margin: 0;
-    order: 3;
-    width: 100%;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    row-gap: 0.5rem;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: center;
+    gap: 34px;
+    border-top: 1px solid var(--prism-border);
+    padding-top: 10px;
+  }
+  .signIn {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
   }
 }
-
-@media (max-width: 640px) {
-  .bar {
-    flex-wrap: wrap;
-    gap: 0.75rem 1rem;
+@media (max-width: 700px) {
+  .nav {
+    padding: 18px 20px;
+    column-gap: 8px;
+    row-gap: 14px;
   }
-
+  .brand {
+    font-size: 11px;
+    gap: 7px;
+  }
+  .mark {
+    font-size: 26px;
+  }
+  .signIn {
+    font-size: 10px;
+    gap: 8px;
+    padding: 10px;
+  }
   .links {
-    margin: 0;
-    order: 3;
-    width: 100%;
-    flex-wrap: wrap;
-    gap: 0.75rem 1rem;
+    font-size: 11px;
   }
-
-  .link {
-    padding: 0.5rem 0.25rem;
-  }
-
-  .register,
-  .join {
-    padding: 0.75rem 1rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bar {
-    transition: none;
-  }
-
-  .link {
-    transition: none;
+  .links .active::before {
+    margin-right: 5px;
+    width: 4px;
+    height: 4px;
   }
 }

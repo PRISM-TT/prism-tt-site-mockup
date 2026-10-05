@@ -1,17 +1,4 @@
-/*
- * PRISM visual foundation — Triad Tactics: AI Game Arena.
- *
- * All values below are VERIFIED against the live PRISM site
- * (see docs/design/PRISM-DESIGN-SPEC.md §0). Anything not verifiable
- * is left at the simplest consistent default and flagged UNKNOWN.
- *
- * Deliberately absent: gradients (except the documented hover-only accent
- * wash, not used here), shadows, glassmorphism, rounded corners, animations.
- */
-
-/* VERIFIED PRISM display faces (authorized files in public/fonts/).
- * Single Regular weight each — no bold display weight exists upstream;
- * emphasis comes from size/color/spacing, not weight. */
+/* PRISM display faces with the organizer-requested cyberpunk arena palette. */
 @font-face {
   font-family: "Heal the Web";
   src: url("/fonts/HealTheWebA-Regular.otf") format("opentype");
@@ -29,24 +16,26 @@
 }
 
 :root {
-  /* VERIFIED live-site tokens (:root and .dark are identical upstream). */
-  --prism-bg: #000;
-  --prism-surface: #0a0a0a;
-  --prism-text: #fafafa;
-  --prism-text-muted: #888;
-  --prism-border: #ffffff26;
+  /* PRISM foundation, adapted for Triad Tactics. */
+  --prism-bg: #08090b;
+  --prism-surface: #101116;
+  --prism-text: #f6f4ef;
+  --prism-text-muted: #92929e;
+  --prism-border: #ffffff20;
   --prism-accent: #ff0080;
   --prism-secondary: #1a1a1a;
   --prism-input: #ffffff1a;
   --prism-destructive: #ff3b30;
   --prism-radius: 0;
+  --cyan: #00ffff;
+  --violet: #bf5af2;
 
   /* Display stacks: authorized Heal the Web faces first, documented
    * system fallback second (PRISM-DESIGN-SPEC.md §4). */
-  --font-display: "Heal the Web", system-ui, -apple-system, "Segoe UI",
-    sans-serif;
-  --font-display-b: "Heal the Web B", system-ui, -apple-system, "Segoe UI",
-    sans-serif;
+  --font-display:
+    "Heal the Web", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display-b:
+    "Heal the Web B", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 /* VERIFIED display utilities (live-site .text-display / .text-display-b). */
@@ -71,7 +60,7 @@ html {
 html,
 body {
   max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -94,14 +83,188 @@ a {
   color: inherit;
 }
 
-/* VERIFIED selection: accent wash, black text. */
+/* Keep selected text white against the PRISM pink highlight. */
 ::selection {
   background-color: var(--prism-accent);
-  color: #000;
+  color: #fff;
 }
 
 /* Visible keyboard focus (accessibility). Accent outline, square. */
 :focus-visible {
   outline: 2px solid var(--prism-accent);
   outline-offset: 2px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+.button {
+  cursor: pointer;
+}
+button {
+  color: inherit;
+}
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9px;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+  color: var(--prism-text-muted);
+  text-transform: uppercase;
+}
+.status-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: var(--prism-accent);
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  padding: 15px 22px;
+  min-height: 47px;
+  border: 1px solid var(--prism-border);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    background 160ms,
+    border-color 160ms;
+}
+.button-primary {
+  background: var(--prism-accent);
+  border-color: var(--prism-accent);
+  color: #08090b;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+}
+.button-primary:hover {
+  background: #ff3b99;
+  border-color: #ff3b99;
+}
+.button:hover {
+  border-color: var(--prism-accent);
+}
+.arena-art {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+.art-uno {
+  animation: arena-float 7s ease-in-out infinite;
+}
+@keyframes arena-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+.site-footer {
+  max-width: 1440px;
+  margin: auto;
+  border-top: 1px solid var(--prism-border);
+  padding: 28px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9px;
+  color: var(--prism-text-muted);
+}
+.site-footer a {
+  text-decoration: none;
+}
+.footer-brand {
+  color: var(--prism-text);
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+.footer-brand span {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 8px;
+  color: var(--prism-text-muted);
+  margin-left: 15px;
+  font-weight: 400;
+}
+@media (max-width: 700px) {
+  .site-footer {
+    padding: 24px 20px;
+    flex-wrap: wrap;
+  }
+  .site-footer > span {
+    order: 3;
+    width: 100%;
+    font-size: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.button-primary:focus-visible {
+  clip-path: none;
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+/* Controls respond on pointer devices without requiring hover on touchscreens. */
+.button > span,
+.site-footer a {
+  transition:
+    transform 220ms ease,
+    color 220ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .button:hover > span {
+    transform: translate(3px, -3px);
+  }
+  .site-footer a:hover {
+    color: var(--prism-accent);
+  }
+}
+input {
+  transition:
+    border-color 180ms ease,
+    background 180ms ease;
+}
+input:focus {
+  background: #15161d;
+}
+@media (max-width: 700px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  } /* Prevent iOS focus zoom. */
 }

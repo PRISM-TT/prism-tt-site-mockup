@@ -1,9 +1,23 @@
-/*
- * Event time — single source of truth for the homepage countdown.
- *
- * ISO 8601 with offset when confirmed, otherwise null (unresolved).
- * TODO: replace this static value with server-authoritative timestamps
- * from the Express backend once the event window is confirmed.
- */
+/** Organizer-confirmed event window. Replace with Express event data when connected. */
+export const EVENT_START = "2026-10-14T13:00:00+05:30";
+export const EVENT_END = "2026-10-15T13:00:00+05:30";
+export const EVENT_DURATION_MS = 24 * 60 * 60 * 1000;
 
-export const EVENT_START: string | null = "2026-10-14T13:00:00+05:30";
+export function getEventClock(now: number, start = Date.parse(EVENT_START)) {
+  const end = start + EVENT_DURATION_MS;
+  const phase = now < start ? "upcoming" : now < end ? "live" : "ended";
+  const remaining = Math.max(
+    0,
+    Math.ceil(((phase === "upcoming" ? start : end) - now) / 1000),
+  );
+  return {
+    phase,
+    days: phase === "upcoming" ? Math.floor(remaining / 86400) : 0,
+    hours:
+      phase === "upcoming"
+        ? Math.floor((remaining % 86400) / 3600)
+        : Math.floor(remaining / 3600),
+    minutes: Math.floor((remaining % 3600) / 60),
+    seconds: remaining % 60,
+  };
+}

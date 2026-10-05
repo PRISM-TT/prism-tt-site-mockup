@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { HeroBackdrop } from "@/components/hero-backdrop";
 import "./globals.css";
+import { SiteMotion } from "@/components/site-motion/SiteMotion";
 
 /*
  * VERIFIED PRISM body/mono stack: the live site loads Geist (sans) and
@@ -36,17 +36,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     /* VERIFIED: live site renders <html class="dark">. */
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" data-scroll-behavior="smooth">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {/*
-         * No shared split-shell: Triad Tactics pages own their full-width
-         * composition (PRISM-inspired, not PRISM-recreated). Pages render
-         * directly. No Navbar / Countdown / GameCard / routes here by design.
-         * Exception: the single HeroBackdrop instance (fixed, z -1) lives
-         * here so it persists across navigations without restarting.
-         */}
-        <HeroBackdrop />
         {children}
+        <SiteMotion />
       </body>
     </html>
   );

@@ -1,201 +1,228 @@
-/*
- * Countdown — hero timer as one huge borderless line.
- * Flat black, no borders/boxes/cells, square geometry.
- * Tokens only from globals.css. No gradients, glow, blur, shadows.
- */
-
 .wrap {
-  margin-top: 2rem;
+  min-width: 0;
+}
+.heading {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  width: 100%;
-}
-
-.preview {
-  display: inline-block;
-  margin: 0 0 0.75rem;
-  padding: 0.15rem 0.45rem;
-  border: 1px solid var(--prism-accent);
-  border-radius: 0;
+  gap: 9px;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 0.5625rem;
-  letter-spacing: 0.16em;
-  color: var(--prism-accent);
+  font-size: 10px;
+  color: var(--prism-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
-
-/* One huge centred line: DD : HH : MM : SS. */
+.dot {
+  width: 5px;
+  height: 5px;
+  background: var(--cyan);
+}
+.live {
+  color: var(--cyan);
+}
 .line {
   display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  width: 100%;
+  gap: 28px;
+  margin-top: 14px;
 }
-
 .group {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  align-items: baseline;
+  gap: 7px;
 }
-
-/* Fixed width of two cells, so the row never changes width. */
-.digits {
-  display: flex;
-  width: calc(2 * 0.64em);
-  font-size: clamp(56px, 13vw, 240px);
-}
-
-/*
- * Fixed-width digit cell: identical width for all ten glyphs, centred,
- * overflow hidden so the vertical roll still clips. Width ~= widest
- * digit glyph (0/8) in the display face, with breathing room.
- */
-.slot {
-  display: inline-block;
-  width: 0.64em;
-  text-align: center;
-  overflow: hidden;
+.value {
+  font-size: 37px;
+  font-weight: 500;
+  font-family: var(--font-geist-mono), monospace;
   line-height: 1;
+  letter-spacing: -0.07em;
+  font-variant-numeric: tabular-nums;
+}
+.unit {
+  color: var(--prism-text-muted);
+  text-transform: uppercase;
+  font-size: 8px;
+  font-family: var(--font-geist-mono), monospace;
+}
+.colon {
+  position: absolute;
+  right: -19px;
+  bottom: 5px;
+  font-size: 22px;
+  color: #50515a;
+}
+@media (max-width: 480px) {
+  .line {
+    gap: 20px;
+  }
+  .value {
+    font-size: 30px;
+  }
+  .group {
+    gap: 5px;
+  }
+  .colon {
+    right: -14px;
+  }
 }
 
-/* Hero digits: display face, tabular numerals, the dominant element. */
+.digitSlot {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: bottom;
+}
 .digit {
   display: inline-block;
-  font-size: 1em;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  font-weight: 400;
-  color: var(--prism-text);
-  font-variant-numeric: tabular-nums;
-  font-kerning: none;
-  animation: countdown-roll 180ms ease-out;
 }
-
-.digitAccent {
-  color: var(--prism-accent);
-}
-
-.groupLabel {
-  margin: 0.75rem 0 0;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  font-weight: 400;
-  text-align: center;
-  color: var(--prism-text-muted);
-}
-
-/*
- * Colons: dimmed, fixed width with a centred glyph, aligned with the
- * digits (not stretched to the labels) — they never shift sideways.
- */
-.colon {
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(56px, 13vw, 240px);
-  line-height: 1;
-  font-weight: 400;
-  width: 0.5em;
-  padding: 0;
-  text-align: center;
-  color: var(--prism-text-muted);
-  opacity: 0.55;
-  font-variant-numeric: tabular-nums;
-  font-kerning: none;
-  user-select: none;
-}
-
-.colonGlyph {
-  display: inline-block;
-}
-
-.status {
-  margin: 1.25rem 0 0;
-  font-size: 0.875rem;
-  letter-spacing: 0.14em;
-  font-weight: 400;
-  text-align: center;
-  color: var(--prism-text-muted);
-}
-
-.srOnly {
+.hero .heading {
   position: absolute;
   width: 1px;
   height: 1px;
-  padding: 0;
-  margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  clip-path: inset(50%);
 }
-
-@keyframes countdown-roll {
-  from {
-    transform: translateY(55%);
+.hero .line {
+  justify-content: center;
+  gap: clamp(28px, 5vw, 76px);
+  margin-top: 0;
+}
+.hero .group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.hero .value {
+  font-family: var(--font-display);
+  font-size: clamp(72px, 12vw, 190px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+.hero .group:last-child .value {
+  color: var(--prism-accent);
+}
+.hero .unit {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: var(--prism-text-muted);
+}
+.hero .colon {
+  top: 0.03em;
+  bottom: auto;
+  right: clamp(-55px, -3.4vw, -22px);
+  font-family: var(--font-display);
+  font-size: clamp(64px, 10vw, 160px);
+  color: #393a43;
+  line-height: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero .digit {
+    animation: digit-roll 160ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
   }
-  to {
-    transform: translateY(0);
-  }
 }
-
-/*
- * Intro entrance, driven by the documentElement dataset set by Intro:
- * while running the digits stay hidden; once done they roll in from
- * below, staggered per slot via --slot-delay. With no attribute the
- * digits are simply visible (tick animation above runs as normal).
- */
-html[data-intro='running'] .slot {
-  opacity: 0;
-}
-
-html[data-intro='done'] .slot {
-  animation: intro-slot-in 300ms ease-out both;
-  animation-delay: var(--slot-delay, 0ms);
-}
-
-@keyframes intro-slot-in {
+@keyframes digit-roll {
   from {
-    transform: translateY(40%);
-    opacity: 0;
+    transform: translateY(35%);
+    opacity: 0.35;
   }
   to {
     transform: translateY(0);
     opacity: 1;
   }
 }
-
-/* Two rows of two groups below ~640px (DD : HH / MM : SS), still huge. */
-@media (max-width: 640px) {
-  .line {
-    flex-wrap: wrap;
+@media (max-width: 700px) {
+  .hero .fourGroups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+    row-gap: 42px;
+    max-width: 430px;
+    margin: auto;
   }
-
-  /* Middle separator becomes the row break; its glyph is hidden. */
-  .colonBreak {
-    flex-basis: 100%;
-    height: 0.75rem;
-    padding: 0;
+  .hero .fourGroups .value {
+    font-size: clamp(70px, 23vw, 120px);
   }
-
-  .colonBreak .colonGlyph {
+  .hero .fourGroups .colon {
     display: none;
   }
-
-  /* Digit size lives on .digits; .slot/.digit scale in em. */
-  .digits {
-    font-size: clamp(56px, 20vw, 160px);
+  .hero .group {
+    gap: 13px;
   }
-
-  .colon {
-    font-size: clamp(56px, 20vw, 160px);
+  .hero .unit {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+  }
+  .hero .threeGroups {
+    gap: clamp(16px, 5vw, 30px);
+  }
+  .hero .threeGroups .value {
+    font-size: clamp(44px, 15vw, 96px);
+  }
+  .hero .threeGroups .colon {
+    font-size: 12vw;
+    right: -4vw;
+  }
+}
+@media (max-height: 500px) and (max-width: 700px) {
+  .hero .fourGroups {
+    display: flex;
+    gap: 5vw;
+    max-width: none;
+  }
+  .hero .fourGroups .value {
+    font-size: 11vw;
+  }
+  .hero .group {
+    gap: 10px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .digit {
-    animation: none;
+.compact .heading,
+.compact .unit {
+  display: none;
+}
+.compact .line {
+  margin: 0;
+  gap: 12px;
+}
+.compact .group {
+  gap: 0;
+}
+.compact .value {
+  font-size: 12px;
+  letter-spacing: -0.04em;
+}
+.compact .colon {
+  font-size: 10px;
+  bottom: 0;
+  right: -8px;
+  color: #656571;
+}
+.compact .group:last-child .value {
+  color: var(--prism-accent);
+}
+@media (max-width: 700px) {
+  .compact .line {
+    gap: 9px;
   }
+  .compact .value {
+    font-size: 10px;
+  }
+  .compact .colon {
+    right: -6px;
+    font-size: 9px;
+  }
+}
 
-  html[data-intro='done'] .slot {
-    animation: none;
+.wrap[data-phase="upcoming"] .line {
+  margin-top: 0;
+}
+.compact .value {
+  font-size: 16px;
+}
+@media (max-width: 700px) {
+  .compact .value {
+    font-size: 12px;
   }
 }

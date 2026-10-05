@@ -1,0 +1,20 @@
+.stage {
+  height: 100svh;
+  min-height: 320px;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  background: var(--prism-bg);
+  padding: 32px;
+  overflow: clip;
+}
+.core {
+  width: 100%;
+  max-width: 1500px;
+  transform-origin: center;
+}
+@media (max-width: 700px) {
+  .stage {
+    padding: 24px;
+  }
+}

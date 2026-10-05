@@ -1,369 +1,191 @@
-/*
- * GameDetail — editorial game page. PRISM tokens only.
- * Hierarchy from scale + rules: giant title, meta strip,
- * contest band, numbered build rows, eligibility list, round flow.
- */
-
 .page {
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  padding: clamp(1.5rem, 4vw, 4rem);
-  /* Transparent so the layout-level HeroBackdrop shows through. */
-  background-color: transparent;
+  --game-color: var(--cyan);
+  max-width: 1440px;
+  margin: auto;
+  padding: 52px 48px 70px;
 }
-
-.nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
+.cyan {
+  --game-color: var(--cyan);
 }
-
-.backLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+.pink {
+  --game-color: var(--prism-accent);
+}
+.violet {
+  --game-color: var(--violet);
+}
+.back {
   color: var(--prism-text-muted);
+  font-size: 11px;
   text-decoration: none;
-  transition: color 250ms ease;
 }
-
-.backLink:hover {
-  color: var(--prism-accent);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.navMeta {
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--prism-text-muted);
-}
-
-/* Header — giant title, ruled meta strip, large lede. */
 .header {
-  margin-top: 2.75rem;
-}
-
-.title {
-  margin: 0;
-  font-size: clamp(2.75rem, 7vw, 5rem);
-  line-height: 1;
-  letter-spacing: -0.01em;
-  font-weight: 400;
-  color: var(--prism-text);
-}
-
-.metaStrip {
-  margin: 2rem 0 0;
   display: grid;
-  grid-template-columns: 1.5fr 1fr 0.75fr;
-  column-gap: 2.5rem;
-  border-top: 1px solid var(--prism-border);
-  border-bottom: 1px solid var(--prism-border);
-}
-
-.metaCell {
-  padding: 1rem 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.metaTerm {
-  margin: 0;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  font-weight: 400;
-  color: var(--prism-text-muted);
-}
-
-.metaTag {
-  margin: 0;
-}
-
-.metaDetail {
-  margin: 0;
-  font-size: 1.125rem;
-  letter-spacing: -0.01em;
-  font-weight: 400;
-  color: var(--prism-text);
-}
-
-.tag {
-  display: inline-block;
-  padding: 0.15rem 0.45rem;
-  border: 1px solid var(--prism-border);
-  border-radius: 0;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 0.5625rem;
-  letter-spacing: 0.16em;
-  color: var(--prism-text-muted);
-  text-transform: uppercase;
-}
-
-.lede {
-  margin: 1.5rem 0 0;
-  font-size: 1.25rem;
-  line-height: 1.6;
-  letter-spacing: -0.01em;
-  color: var(--prism-text);
-  max-width: 44rem;
-}
-
-.label {
-  margin: 0 0 0.25rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  font-weight: 400;
-  color: var(--prism-text-muted);
-}
-
-/* Contest band — three columns divided by vertical rules. */
-.contestSection {
-  margin-top: 2.75rem;
-}
-
-.contest {
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--prism-border);
-  border-bottom: 1px solid var(--prism-border);
-}
-
-.contestItem {
-  display: flex;
-  flex-direction: column;
-  padding: 1.5rem 2rem 1.75rem 0;
-}
-
-.contestItem + .contestItem {
-  border-left: 1px solid var(--prism-border);
-  padding-left: 2rem;
-}
-
-.contestNo {
-  display: block;
-  margin: 0 0 1rem;
-  font-size: clamp(2rem, 3.5vw, 2.75rem);
-  line-height: 1;
-  font-weight: 400;
-  color: var(--prism-text-muted);
-}
-
-.contestTitle {
-  margin: 0 0 0.75rem;
-  font-size: 1.375rem;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  font-weight: 400;
-  color: var(--prism-text);
-}
-
-.contestBody {
-  margin: 0;
-  font-size: 0.9375rem;
-  line-height: 1.65;
-  color: var(--prism-text-muted);
-}
-
-/* Build — numbered ruled rows. */
-.buildSection {
-  margin-top: 2.75rem;
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 2rem;
-  align-items: start;
-}
-
-.build {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.buildRow {
-  display: grid;
-  grid-template-columns: 3rem 9rem 1fr;
-  gap: 1.25rem;
-  align-items: start;
-  padding: 1.1rem 0;
-  border-top: 1px solid var(--prism-border);
-}
-
-.buildRow:last-child {
-  border-bottom: 1px solid var(--prism-border);
-}
-
-.buildNo {
-  margin: 0;
-  font-size: 1.25rem;
-  line-height: 1;
-  font-weight: 400;
-  color: var(--prism-text-muted);
-}
-
-.buildTerm {
-  margin: 0;
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  font-weight: 400;
-  color: var(--prism-text-muted);
-  padding-top: 0.2rem;
-}
-
-.buildBody {
-  margin: 0;
-  font-size: 0.9375rem;
-  line-height: 1.65;
-  color: var(--prism-text-muted);
-}
-
-/* Eligibility. */
-.dqSection {
-  margin-top: 2.75rem;
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 2rem;
-  align-items: start;
-}
-
-.dqList {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--prism-border);
-}
-
-.dqItem {
-  padding: 0.9rem 0;
-  border-bottom: 1px solid var(--prism-border);
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: var(--prism-text-muted);
-}
-
-.dqItem::before {
-  content: "— ";
-  color: var(--prism-accent);
-}
-
-/* Footer — round flow, TBA meta, note. */
-.footer {
-  margin-top: auto;
-  padding-top: 2.75rem;
-}
-
-.roundNav {
-  display: flex;
+  grid-template-columns: 1.5fr 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  border-top: 1px solid var(--prism-border);
-  padding-top: 1.5rem;
+  gap: 50px;
+  padding: 45px 0;
 }
-
-.roundLink {
-  font-size: 1rem;
-  letter-spacing: 0.04em;
-  color: var(--prism-text);
-  text-decoration: none;
-  text-underline-offset: 4px;
-  transition: color 300ms;
+.statusDot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: var(--game-color);
+  margin-right: 8px;
 }
-
-.roundLink:hover {
-  color: var(--prism-accent);
-  text-decoration: underline;
+.title {
+  font-size: 110px;
+  line-height: 1;
+  color: var(--game-color);
+  letter-spacing: -0.05em;
+  margin: 25px 0;
 }
-
-.footerMeta {
+.header h2 {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  margin: 0 0 15px;
+}
+.description {
+  color: var(--prism-text-muted);
+  font-size: 14px;
+  line-height: 1.85;
+  max-width: 510px;
+  margin-bottom: 28px;
+}
+.symbol {
+  font-family: Arial, sans-serif;
+  color: var(--game-color);
+  border: 1px solid var(--prism-border);
+  background: #0d0e12;
+  font-size: 170px;
+  font-style: italic;
+  font-weight: 700;
+  aspect-ratio: 1;
+  max-height: 300px;
+  display: grid;
+  place-items: center;
+  clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 25px, 100% 100%, 0 100%);
+}
+.meta {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  margin-top: 1.5rem;
+  gap: 32px;
+  border-top: 1px solid var(--prism-border);
+  border-bottom: 1px solid var(--prism-border);
+  padding: 22px 0;
+  color: var(--prism-text-muted);
+  font-size: 9px;
+  font-family: var(--font-geist-mono), monospace;
 }
-
-.footerStatus {
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.meta span:first-child {
+  color: var(--game-color);
+}
+.rules {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 100px;
+  padding: 60px 0;
+}
+.rules h2 {
+  font-size: 38px;
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.2;
+  margin: 22px 0;
+}
+.rules h2 span {
   color: var(--prism-text-muted);
 }
-
-.footerNote {
-  margin: 1.25rem 0 0;
-  font-size: 0.875rem;
-  line-height: 1.6;
+.rules p {
+  font-size: 12px;
   color: var(--prism-text-muted);
-  max-width: 42rem;
+  line-height: 1.9;
 }
-
-@media (max-width: 900px) {
-  .contest {
+.rules article {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--prism-border);
+}
+.rules article:first-child {
+  padding-top: 0;
+}
+.rules article:last-child {
+  border: 0;
+}
+.rules h3 {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0;
+}
+.note {
+  border: 1px solid var(--prism-border);
+  background: var(--prism-surface);
+  padding: 32px;
+}
+.note h2 {
+  font-size: 26px;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+.note > p:not(:first-child) {
+  font-size: 12px;
+  color: var(--prism-text-muted);
+  line-height: 1.8;
+  max-width: 600px;
+}
+.note > span {
+  display: inline-block;
+  border: 1px solid var(--prism-border);
+  padding: 8px 10px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9px;
+  color: var(--game-color);
+  margin-top: 12px;
+}
+.next {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 32px;
+  font-size: 12px;
+}
+.next a {
+  text-decoration: none;
+}
+.next a:last-child span {
+  color: var(--game-color);
+  margin-left: 14px;
+}
+@media (max-width: 700px) {
+  .page {
+    padding: 30px 20px 50px;
+  }
+  .header {
+    gap: 0;
+    padding: 34px 0;
     grid-template-columns: 1fr;
   }
-
-  .contestItem {
-    padding: 1.75rem 0;
+  .title {
+    font-size: 84px;
   }
-
-  .contestItem + .contestItem {
-    border-left: none;
-    border-top: 1px solid var(--prism-border);
-    padding-left: 0;
+  .symbol {
+    display: none;
   }
-
-  .buildSection,
-  .dqSection {
+  .header h2 {
+    font-size: 24px;
+  }
+  .meta {
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 8px;
+  }
+  .rules {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 24px;
+    padding: 38px 0;
   }
-}
-
-@media (max-width: 640px) {
-  .nav {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
+  .rules h2 {
+    font-size: 32px;
   }
-
-  .metaStrip {
-    grid-template-columns: 1fr;
-  }
-
-  .metaCell + .metaCell {
-    border-top: 1px solid var(--prism-border);
-  }
-
-  .buildRow {
-    grid-template-columns: 2.5rem 1fr;
-  }
-
-  .buildBody {
-    grid-column: 2;
-  }
-
-  .roundNav {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .backLink,
-  .roundLink {
-    transition: none;
+  .note {
+    padding: 24px;
   }
 }

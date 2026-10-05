@@ -1,110 +1,62 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import styles from './home-nav.module.css';
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Countdown } from "@/components/countdown";
+import styles from "./home-nav.module.css";
 
-/*
- * HomeNav — fixed top row for the homepage only. Out of flow (adds no
- * height between the hero and the marquee), hidden on the first screen,
- * fades in once scrolled past about half the viewport height (same
- * threshold as the HeroBackdrop dim). Solid black, thin bottom border,
- * square corners. Client component by necessity (scroll reveal only).
- */
-
-export function HomeNav({ alwaysVisible = false }: { alwaysVisible?: boolean }) {
-  const [shown, setShown] = useState(alwaysVisible);
-  const pathname = usePathname();
-
-  useEffect(() => {
-    if (alwaysVisible) {
-      setShown(true);
-      return;
-    }
-    if (typeof window === 'undefined') return;
-    const pastHalfHero = (): boolean =>
-      window.scrollY > window.innerHeight * 0.5;
-    const onScroll = (): void => {
-      setShown(pastHalfHero());
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-    };
-  }, [alwaysVisible]);
-
-  const handleHomeClick = (e: React.MouseEvent<HTMLAnchorElement>): void => {
-    // next/link to "/" may not scroll when already on "/".
-    if (pathname === '/') {
-      e.preventDefault();
-      if (typeof window === 'undefined') return;
-      const reduce = window.matchMedia(
-        '(prefers-reduced-motion: reduce)',
-      ).matches;
-      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-    }
-  };
-
+export function HomeNav({
+  alwaysVisible: _alwaysVisible,
+  sticky = false,
+}: {
+  alwaysVisible?: boolean;
+  sticky?: boolean;
+}) {
+  const path = usePathname();
   return (
-    <nav
-      aria-label="Primary"
-      aria-hidden={!shown}
-      className={`${styles.bar} ${shown ? styles.visible : ''}`}
-    >
-      <Link
-        href="#top"
-        tabIndex={shown ? undefined : -1}
-        className={`text-display-b ${styles.wordmark}`}
-      >
-        TRIAD&nbsp;TACTICS
-      </Link>
-      <div className={styles.links}>
+    <header className={`${styles.header} ${sticky ? styles.sticky : ""}`}>
+      <nav className={styles.nav} aria-label="Primary">
         <Link
-          href="/"
-          onClick={handleHomeClick}
-          tabIndex={shown ? undefined : -1}
-          className={`text-display ${styles.link}`}
+          href={path === "/" ? "#top" : "/"}
+          className={styles.brand}
+          aria-label="Triad Tactics home"
         >
-          Home
+          <span className={styles.mark} aria-hidden="true">
+            ◈
+          </span>
+          <span>
+            TRIAD<span className={styles.brandSecond}>TACTICS</span>
+          </span>
+          <span className={styles.by}>BY PRISM</span>
         </Link>
-        <Link
-          href="/games"
-          tabIndex={shown ? undefined : -1}
-          className={`text-display ${styles.link}`}
-        >
-          Games
-        </Link>
-        <Link
-          href="/teams"
-          tabIndex={shown ? undefined : -1}
-          className={`text-display ${styles.link}`}
-        >
-          Teams
-        </Link>
-        <Link
-          href="/register"
-          tabIndex={shown ? undefined : -1}
-          className={`text-display-b ${styles.register}`}
-        >
-          Register
-        </Link>
-        <Link
-          href="/sign-in"
-          tabIndex={shown ? undefined : -1}
-          className={`text-display ${styles.link}`}
-        >
-          Sign in
-        </Link>
-        <Link
-          href="/join-team"
-          tabIndex={shown ? undefined : -1}
-          className={`text-display-b ${styles.join}`}
-        >
-          Join teams
-        </Link>
-      </div>
-    </nav>
+        <div className={styles.headerClock} data-header-clock>
+          <Countdown compact />
+        </div>
+        <div className={styles.actions}>
+          <div className={styles.links}>
+            <Link
+              className={path === "/" ? styles.active : ""}
+              aria-current={path === "/" ? "page" : undefined}
+              href={path === "/" ? "#top" : "/"}
+            >
+              Arena
+            </Link>
+            <Link
+              className={path.startsWith("/teams") ? styles.active : ""}
+              aria-current={path === "/teams" ? "page" : undefined}
+              href="/teams"
+            >
+              Teams
+            </Link>
+            <Link href="/#games">
+              The games <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+          <Link href="/sign-in" className={styles.signIn}>
+            Sign in <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+      </nav>
+    </header>
   );
 }

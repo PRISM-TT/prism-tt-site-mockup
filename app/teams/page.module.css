@@ -1,68 +1,432 @@
-/*
- * Teams — PRISM shell: black, thin rules, square corners, tokens only.
- * Empty state only: no teams, no lists, no fake data.
- * Clears the fixed HomeNav (taller once it wraps at 900px).
- */
-
 .page {
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  padding: calc(clamp(1.5rem, 4vw, 4rem) + 3.5rem) clamp(1.5rem, 4vw, 4rem)
-    clamp(1.5rem, 4vw, 4rem);
-  /* Transparent so the layout-level HeroBackdrop shows through. */
-  background-color: transparent;
+  max-width: 1440px;
+  padding: 70px 48px 90px;
+  margin: auto;
+  min-height: calc(100vh - 190px);
 }
-
 .header {
-  margin-top: 2.75rem;
-  max-width: 44rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 52px;
 }
-
-.eyebrow {
-  margin: 0 0 1rem;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--prism-text-muted);
-}
-
 .title {
-  margin: 0;
-  font-size: clamp(2.75rem, 7vw, 5rem);
-  line-height: 1;
-  letter-spacing: -0.01em;
-  font-weight: 400;
-  color: var(--prism-text);
+  font-size: clamp(54px, 6.5vw, 88px);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  margin: 22px 0 20px;
 }
-
-.body {
-  margin-top: 2.75rem;
-  max-width: 42rem;
+.title > span {
+  color: var(--prism-accent);
+}
+.lede {
+  color: var(--prism-text-muted);
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 0;
   border-top: 1px solid var(--prism-border);
-  padding-top: 2rem;
+  border-bottom: 1px solid var(--prism-border);
 }
-
-.empty {
-  margin: 0;
-  font-size: 1.25rem;
-  line-height: 1.6;
-  letter-spacing: -0.01em;
-  color: var(--prism-text);
+.directoryLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  font-family: var(--font-geist-mono), monospace;
+  letter-spacing: 0.05em;
 }
-
-.facts {
-  margin: 1.5rem 0 0;
-  font-size: 0.875rem;
-  line-height: 1.6;
+.signal {
+  background: var(--cyan);
+  width: 5px;
+  height: 5px;
+}
+.count {
+  font-size: 9px;
+  color: var(--prism-text-muted);
+  margin-left: 12px;
+  letter-spacing: 0;
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--prism-border);
+  background: var(--prism-surface);
+  padding: 10px 14px;
+}
+.search > span {
+  font-size: 22px;
+  line-height: 1;
   color: var(--prism-text-muted);
 }
-
+.search input {
+  border: 0;
+  background: transparent;
+  color: var(--prism-text);
+  font-size: 11px;
+  width: 195px;
+  padding: 4px;
+  min-width: 0;
+}
+.previewNote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #111217;
+  border: 1px solid var(--prism-border);
+  padding: 18px 22px;
+  margin: 24px 0;
+}
+.previewNote > div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.previewBadge,
+.cardPreview {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 8px;
+  letter-spacing: 0.07em;
+  border: 1px solid var(--prism-border);
+  color: var(--prism-text-muted);
+  padding: 5px 7px;
+  white-space: nowrap;
+}
+.previewNote p {
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--prism-text-muted);
+  margin: 0;
+}
+.previewNote button {
+  background: none;
+  border: 0;
+  font-size: 10px;
+  white-space: nowrap;
+  padding: 8px 0;
+  cursor: pointer;
+}
+.previewNote button > span {
+  color: var(--prism-accent);
+  margin-left: 14px;
+}
+.teamGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.teamCard {
+  --team-color: var(--prism-accent);
+  background: #0d0e12;
+  border: 1px solid var(--prism-border);
+  padding: 24px 24px 0;
+  text-decoration: none;
+  transition:
+    border-color 160ms,
+    transform 160ms;
+}
+.pink {
+  --team-color: var(--prism-accent);
+}
+.cyan {
+  --team-color: var(--cyan);
+}
+.violet {
+  --team-color: var(--violet);
+}
+.teamCard:hover {
+  border-color: var(--team-color);
+  transform: translateY(-3px);
+}
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.teamEmblem {
+  width: 54px;
+  height: 54px;
+  background: #ffffff03;
+  border: 1px solid var(--team-color);
+  color: var(--team-color);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 32px;
+}
+.teamCard h2 {
+  font-size: 21px;
+  font-weight: 500;
+  margin: 26px 0 10px;
+  letter-spacing: -0.03em;
+}
+.teamCard > p {
+  font-size: 11px;
+  color: var(--prism-text-muted);
+  margin: 0;
+}
+.avatars {
+  display: flex;
+  margin: 26px 0;
+}
+.avatars > span {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #3a3a43;
+  background: #16171d;
+  color: var(--prism-text-muted);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9px;
+  margin-right: 5px;
+}
+.cardFoot {
+  padding: 16px 0;
+  border-top: 1px solid var(--prism-border);
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+}
+.cardFoot > span:last-child {
+  color: var(--team-color);
+  font-size: 16px;
+}
+.bottomNote {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 32px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 8px;
+  color: var(--prism-text-muted);
+}
+.bottomNote a {
+  text-decoration: none;
+}
+.empty {
+  text-align: center;
+  padding: 65px 20px;
+  border: 1px dashed var(--prism-border);
+}
+.empty > span {
+  font-size: 40px;
+  color: var(--prism-accent);
+}
+.empty h2 {
+  font-size: 24px;
+  font-weight: 500;
+}
+.empty p {
+  font-size: 12px;
+  color: var(--prism-text-muted);
+}
+.back {
+  color: var(--prism-text-muted);
+  font-size: 11px;
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 40px;
+}
+.profileHeader {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 35px;
+}
+.profileHeader .teamEmblem {
+  width: 90px;
+  height: 90px;
+  font-size: 52px;
+}
+.profileTitle {
+  font-size: 44px;
+  margin: 12px 0 0;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+}
+.profileMeta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+  color: var(--prism-text-muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+}
+.profileGrid {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 32px;
+  margin-top: 32px;
+}
+.roster {
+  border: 1px solid var(--prism-border);
+}
+.rosterHead {
+  padding: 22px 24px;
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--prism-border);
+}
+.rosterHead span:last-child {
+  color: var(--prism-text-muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9px;
+}
+.member {
+  display: flex;
+  gap: 16px;
+  padding: 24px;
+  align-items: center;
+  border-bottom: 1px solid var(--prism-border);
+}
+.member:last-child {
+  border-bottom: 0;
+}
+.memberAvatar {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: var(--cyan);
+  border: 1px solid var(--prism-border);
+  background: var(--prism-surface);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+}
+.member h2 {
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0 0 6px;
+}
+.member p {
+  color: var(--prism-text-muted);
+  font-size: 10px;
+  margin: 0;
+}
+.memberSlot {
+  margin-left: auto;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 8px;
+  color: var(--prism-text-muted);
+}
+.profileAside {
+  border: 1px solid var(--prism-border);
+  background: var(--prism-surface);
+  padding: 28px;
+  height: fit-content;
+}
+.profileAside h2 {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+  margin: 18px 0;
+}
+.profileAside p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--prism-text-muted);
+}
+.profileGames {
+  display: flex;
+  gap: 8px;
+  margin: 24px 0;
+}
+.profileGames span {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9px;
+  border: 1px solid var(--prism-border);
+  padding: 6px 8px;
+}
 @media (max-width: 900px) {
+  .previewNote > div {
+    display: block;
+  }
+  .previewNote p {
+    margin-top: 10px;
+  }
+  .count {
+    display: none;
+  }
+  .profileGrid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
   .page {
-    padding-top: calc(clamp(1.5rem, 4vw, 4rem) + 6.5rem);
+    padding: 42px 20px 60px;
+  }
+  .header {
+    display: block;
+    margin-bottom: 30px;
+  }
+  .header :global(.button) {
+    margin-top: 26px;
+  }
+  .title {
+    font-size: 56px;
+  }
+  .toolbar {
+    flex-wrap: wrap;
+  }
+  .search {
+    width: 100%;
+  }
+  .search input {
+    width: 100%;
+  }
+  .teamGrid {
+    grid-template-columns: 1fr;
+  }
+  .bottomNote {
+    flex-wrap: wrap;
+    line-height: 1.7;
+  }
+  .profileHeader {
+    gap: 18px;
+  }
+  .profileHeader .teamEmblem {
+    width: 58px;
+    height: 58px;
+    font-size: 36px;
+  }
+  .profileTitle {
+    font-size: 30px;
+  }
+  .profileMeta {
+    gap: 7px;
+    flex-wrap: wrap;
+    font-size: 8px;
+  }
+  .member {
+    padding: 20px 16px;
+    gap: 12px;
+  }
+  .previewNote {
+    padding: 16px;
+  }
+}
+
+.teamEmblem,
+.cardFoot > span:last-child {
+  transition: transform 250ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .teamCard:hover .teamEmblem {
+    transform: translateY(-3px);
+  }
+  .teamCard:hover .cardFoot > span:last-child {
+    transform: translate(3px, -3px);
   }
 }

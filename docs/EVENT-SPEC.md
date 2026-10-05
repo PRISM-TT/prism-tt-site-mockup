@@ -25,9 +25,9 @@
 * `FACT (AGENTS.md)` Organizer: **PRISM, the Computing & AI Student Club**.
 * `FACT (AGENTS.md)` This site is the official event website and must feel like
   an extension of the existing PRISM website (AGENTS.md §1–2).
-* `UNKNOWN` Event dates (start, end, per-phase schedule).
+* `CONFIRMED (organizer, October 5, 2026)` The 24-hour event starts October 14, 2026 at 1:00 pm IST and ends October 15, 2026 at 1:00 pm IST. Per-round schedules remain unconfirmed.
 * `UNKNOWN` Registration window (open/close deadlines).
-* `UNKNOWN` Timezone for all times displayed.
+* `CONFIRMED (organizer context)` Display timezone: IST (Asia/Kolkata, UTC+05:30).
 * `UNKNOWN` Venue / online / hybrid format.
 * `UNKNOWN` Contact information / support channel.
 * `UNKNOWN` Eligibility beyond team size (institution, year, other).
@@ -59,8 +59,7 @@
   submission per game — §5).
 * `INFERRED` Teams exist in-app: AGENTS.md names `TeamPanel` and "team
   creation/joining" as expected interactive components.
-* `UNKNOWN` Team creation vs. join flow (invite codes? open join? captain
-  approval?).
+* `CONFIRMED (organizer, October 5, 2026)` Frontend team joining uses a team name and team password. Backend implementation is outside the current scope. Team creation and other membership policies remain unconfirmed.
 * `UNKNOWN` Whether team membership is locked after registration or editable.
 * `UNKNOWN` Team naming rules/constraints.
 * `UNKNOWN` Whether a participant may belong to multiple teams (rulebook bans
