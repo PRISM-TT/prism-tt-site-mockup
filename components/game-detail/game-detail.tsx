@@ -2,6 +2,7 @@ import Link from "next/link";
 import { HomeNav } from "@/components/home-nav";
 import { ReverseSymbol } from "@/components/reverse-symbol";
 import { games, type GameId } from "@/lib/games";
+import { AccountLink } from "@/components/session/AccountLink";
 import styles from "./game-detail.module.css";
 
 export function GameDetail({ gameId }: { gameId: GameId }) {
@@ -22,9 +23,7 @@ export function GameDetail({ gameId }: { gameId: GameId }) {
             <h1 className={`text-display ${styles.title}`}>{game.name}</h1>
             <h2>{game.tagline}</h2>
             <p className={styles.description}>{game.description}</p>
-            <Link href="/join-team" className="button button-primary">
-              Join a team <span aria-hidden="true">↗</span>
-            </Link>
+            <AccountLink className="button button-primary" />
           </div>
           <div className={styles.symbol} aria-hidden="true">
             {gameId === "uno" ? <ReverseSymbol /> : game.symbol}

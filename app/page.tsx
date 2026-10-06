@@ -3,6 +3,7 @@ import { HomeNav } from "@/components/home-nav";
 import { ReverseSymbol } from "@/components/reverse-symbol";
 import { TimerStage } from "@/components/timer-stage/TimerStage";
 import { HeroArena } from "@/components/hero-arena/HeroArena";
+import { AccountLink } from "@/components/session/AccountLink";
 import styles from "./page.module.css";
 
 const games = [
@@ -59,9 +60,7 @@ export default function Home() {
                 harnesses, then let them battle against the competition.
               </p>
               <div className={styles.actions}>
-                <Link href="/join-team" className="button button-primary">
-                  Join a team <span aria-hidden="true">↗</span>
-                </Link>
+                <AccountLink className="button button-primary" />
                 <Link href="#games" className={styles.textAction}>
                   Explore the games <span aria-hidden="true">↓</span>
                 </Link>
@@ -170,8 +169,8 @@ export default function Home() {
                 <div>
                   <h3>Find your people</h3>
                   <p>
-                    Get your team together. Join with the team password and
-                    prepare for the arena.
+                    Register on Techfest, then activate your account. Your team
+                    is assigned automatically from the imported registration.
                   </p>
                 </div>
               </li>
@@ -203,9 +202,7 @@ export default function Home() {
               <p className="eyebrow">OCT 14 → OCT 15 / 2026</p>
               <h2>Make your move.</h2>
             </div>
-            <Link href="/join-team" className="button button-primary">
-              Join a team <span aria-hidden="true">↗</span>
-            </Link>
+            <AccountLink className="button button-primary" />
           </section>
         </main>
         <footer className="site-footer">

@@ -59,9 +59,9 @@
   submission per game — §5).
 * `INFERRED` Teams exist in-app: AGENTS.md names `TeamPanel` and "team
   creation/joining" as expected interactive components.
-* `CONFIRMED (organizer, October 5, 2026)` Frontend team joining uses a team name and team password. Backend implementation is outside the current scope. Team creation and other membership policies remain unconfirmed.
+* `OWNER-APPROVED (implementation plan and follow-up, October 6, 2026)` Teams and leadership are imported from Techfest; participants are assigned automatically. This supersedes the earlier team-password joining shell. Each participant belongs to one team. Public rosters contain usernames (or anonymous participant labels) and leadership; imported real names stay private. Participants may set a unique username once. Verified leaders may set an absent team name once; later renaming is unavailable. Exact export mapping and later membership edits remain deferred.
 * `UNKNOWN` Whether team membership is locked after registration or editable.
-* `UNKNOWN` Team naming rules/constraints.
+* `IMPLEMENTATION POLICY` Initial names use 2–60 characters, trimmed, without control characters; this is a site validation choice, not a competition rule.
 * `UNKNOWN` Whether a participant may belong to multiple teams (rulebook bans
   submitting another team's work and unauthorized collaboration, but does not
   explicitly address multi-team membership).
@@ -70,12 +70,12 @@
 
 * `INFERRED` Accounts exist: AGENTS.md names "login forms" as expected
   interactive components, and team/submission flows imply identity.
-* `UNKNOWN` Auth method (email/password, OAuth provider, institution SSO, other).
-* `UNKNOWN` Registration fields (name, email, institution, other).
-* `UNKNOWN` Session/token strategy; password reset; email verification.
+* `OWNER-APPROVED (implementation plan, October 6, 2026)` Sign-in uses registration number and password. Activation and reset verify an OTP sent to the imported email, followed by a single-use password grant. Passwords, codes and grants stay in component memory. Express issues opaque HttpOnly cookie sessions; reset revokes existing sessions.
+* `OWNER-CONFIRMED (October 6, 2026)` Registration numbers contain 12 digits. The first two digits identify the year; the last six are unique within that year. Sign-in requires the full number. The middle four digits have no defined meaning in this application.
+* `OWNER-APPROVED (development only, October 6, 2026)` A temporary dummy OTP adapter uses `123456` for eligible imported accounts. No email is sent; the UI identifies test mode. Production rejects this adapter. Challenge expiry, attempt limits and single-use authorization still apply.
+* `DEFERRED` Production email provider selection and the mapping from the actual Techfest export. Production activation and reset are unavailable until real delivery is configured. No real participant imports have been performed; temporary synthetic accounts are available for development tests.
 * `UNKNOWN` Roles (participant, organizer/admin, other) and permissions.
-* `UNKNOWN` Which backend owns identity (the Express REST API per AGENTS.md §7,
-  but endpoints are undefined).
+* `IMPLEMENTED` The Express REST API owns participant identity; endpoint contracts are documented in `backend/README.md` and `shared/contracts.ts`.
 
 ## 5. Submission Requirements
 

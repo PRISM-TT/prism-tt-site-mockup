@@ -1,10 +1,5 @@
-/** Organizer-confirmed event window. Replace with Express event data when connected. */
-export const EVENT_START = "2026-10-14T13:00:00+05:30";
-export const EVENT_END = "2026-10-15T13:00:00+05:30";
-export const EVENT_DURATION_MS = 24 * 60 * 60 * 1000;
-
-export function getEventClock(now: number, start = Date.parse(EVENT_START)) {
-  const end = start + EVENT_DURATION_MS;
+/** Browser clock calculations require the authoritative Express event window. */
+export function getEventClock(now: number, start: number, end: number) {
   const phase = now < start ? "upcoming" : now < end ? "live" : "ended";
   const remaining = Math.max(
     0,

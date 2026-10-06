@@ -1,0 +1,37 @@
+{
+  "name": "triad-tactics-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/server.ts",
+    "start": "bun src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test tests",
+    "migrate": "bun src/migrate.ts",
+    "import": "bun src/import-command.ts",
+    "seed": "bun src/seed-command.ts create",
+    "seed:cleanup": "bun src/seed-command.ts cleanup",
+    "seed:registration-format": "bun src/seed-command.ts convert",
+    "test:native": "TEST_NATIVE_POSTGRES=1 bun test tests",
+    "test:browser": "bun e2e/browser.ts"
+  },
+  "dependencies": {
+    "express": "5.1.0",
+    "pg": "8.16.3",
+    "zod": "4.1.12",
+    "express-rate-limit": "8.1.0"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.0",
+    "@types/express": "5.0.3",
+    "@types/pg": "8.15.5",
+    "typescript": "5.9.3",
+    "@electric-sql/pglite": "0.3.14",
+    "@playwright/test": "1.56.0",
+    "embedded-postgres": "18.4.0-beta.17",
+    "prettier": "3.6.2"
+  },
+  "trustedDependencies": [
+    "@embedded-postgres/linux-x64"
+  ]
+}

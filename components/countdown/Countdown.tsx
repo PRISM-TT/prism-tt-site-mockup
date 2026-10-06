@@ -1,28 +1,31 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { EVENT_START, getEventClock } from "@/lib/event";
+import { getEventClock } from "@/lib/event";
+import { useEventWindow } from "@/components/session/SessionProvider";
 import styles from "./countdown.module.css";
 
 export function Countdown({
-  target = EVENT_START,
   hero = false,
   compact = false,
 }: {
-  target?: string | null;
   hero?: boolean;
   compact?: boolean;
 }) {
+  const { window: event, offset } = useEventWindow();
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
-    const update = () => setNow(Date.now());
+    const update = () => setNow(Date.now() + offset);
     update();
     const interval = window.setInterval(update, 1000);
     return () => window.clearInterval(interval);
-  }, []);
-  const start = target ? Date.parse(target) : NaN;
+  }, [offset]);
+  const start = event?.startsAt ? Date.parse(event.startsAt) : NaN;
+  const end = event?.endsAt ? Date.parse(event.endsAt) : NaN;
   const clock =
-    now !== null && Number.isFinite(start) ? getEventClock(now, start) : null;
+    now !== null && Number.isFinite(start) && Number.isFinite(end)
+      ? getEventClock(now, start, end)
+      : null;
   const upcoming = !clock || clock.phase === "upcoming";
   const groups = [
     ...(upcoming ? [{ unit: "days", value: clock?.days }] : []),
@@ -31,7 +34,7 @@ export function Countdown({
     { unit: "sec", value: clock?.seconds },
   ];
   const label = !clock
-    ? "Synchronizing clock"
+    ? "EVENT TIME TBA"
     : clock.phase === "upcoming"
       ? "Event starts in"
       : clock.phase === "live"
@@ -42,6 +45,7 @@ export function Countdown({
       className={`${styles.wrap} ${hero ? styles.hero : ""} ${compact ? styles.compact : ""}`}
       data-phase={clock?.phase ?? "upcoming"}
     >
+      {!clock && <p role="status">EVENT TIME TBA</p>}
       {clock && !upcoming && !hero && !compact && (
         <div className={styles.heading}>
           <span className={styles.dot} />
@@ -72,9 +76,15 @@ export function Countdown({
                   </span>
                 ))}
             </span>
-            <span data-clock-unit className={styles.unit}>{unit}</span>
+            <span data-clock-unit className={styles.unit}>
+              {unit}
+            </span>
             {index < groups.length - 1 && (
-              <span data-clock-colon className={styles.colon} aria-hidden="true">
+              <span
+                data-clock-colon
+                className={styles.colon}
+                aria-hidden="true"
+              >
                 :
               </span>
             )}

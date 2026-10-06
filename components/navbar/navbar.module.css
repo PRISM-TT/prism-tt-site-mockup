@@ -51,16 +51,32 @@
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   color: var(--prism-text-muted);
-  cursor: not-allowed;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
 }
 
-.register:disabled {
-  opacity: 1;
+.register a {
+  color: inherit;
+  text-decoration: none;
+}
+.register button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+.register a:hover,
+.register button:hover {
+  color: var(--prism-accent);
 }
 
 /*
- * Sticky below-hero row — wordmark left; links + Registration form one
- * right-aligned group (links first, Registration last). Solid black with
+ * Sticky below-hero row — wordmark left, links and account access right. Solid black with
  * a thin bottom border; the page wrapper makes it sticky.
  * Shares .wordmark/.links/.link/.register.
  */

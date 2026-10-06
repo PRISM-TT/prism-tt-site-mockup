@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HomeNav } from "@/components/home-nav";
 import { TeamDirectory } from "@/components/team-directory/TeamDirectory";
+import { AccountLink } from "@/components/session/AccountLink";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = { title: "Teams · Triad Tactics" };
@@ -24,9 +25,7 @@ export default function TeamsPage() {
               Find your team and see who&apos;s building the next contender.
             </p>
           </div>
-          <Link href="/join-team" className="button button-primary">
-            Join a team <span aria-hidden="true">↗</span>
-          </Link>
+          <AccountLink className="button button-primary" />
         </header>
         <TeamDirectory />
         <div className={styles.bottomNote}>
@@ -40,7 +39,7 @@ export default function TeamsPage() {
           TRIAD TACTICS<span>BY Chroma</span>
         </Link>
         <span>TECHTATVA 2026 · AI GAME ARENA</span>
-        <Link href="/join-team">Join a team ↗</Link>
+        <AccountLink />
       </footer>
     </>
   );
