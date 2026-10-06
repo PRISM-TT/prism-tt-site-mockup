@@ -153,3 +153,16 @@
     height: 4px;
   }
 }
+
+.signIn a {
+  color: inherit;
+  text-decoration: none;
+}
+.signIn button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}

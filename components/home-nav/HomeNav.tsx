@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { AccountNav } from "@/components/session/AccountNav";
 import { usePathname } from "next/navigation";
 import { Countdown } from "@/components/countdown";
 import styles from "./home-nav.module.css";
@@ -14,7 +15,10 @@ export function HomeNav({
 }) {
   const path = usePathname();
   return (
-    <header data-home-header className={`${styles.header} ${sticky ? styles.sticky : ""}`}>
+    <header
+      data-home-header
+      className={`${styles.header} ${sticky ? styles.sticky : ""}`}
+    >
       <nav className={styles.nav} aria-label="Primary">
         <Link
           href={path === "/" ? "#top" : "/"}
@@ -52,9 +56,7 @@ export function HomeNav({
               The games <span aria-hidden="true">↗</span>
             </Link>
           </div>
-          <Link href="/sign-in" className={styles.signIn}>
-            Sign in <span aria-hidden="true">↗</span>
-          </Link>
+          <AccountNav className={styles.signIn} />
         </div>
       </nav>
     </header>

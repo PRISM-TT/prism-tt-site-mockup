@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { SessionProvider } from "@/components/session/SessionProvider";
 import { SiteMotion } from "@/components/site-motion/SiteMotion";
 
 /*
@@ -38,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     /* VERIFIED: live site renders <html class="dark">. */
     <html lang="en" className="dark" data-scroll-behavior="smooth">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {children}
+        <SessionProvider>{children}</SessionProvider>
         <SiteMotion />
       </body>
     </html>

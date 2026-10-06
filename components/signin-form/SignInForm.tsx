@@ -1,78 +1,92 @@
 "use client";
-
 import { useState } from "react";
-import { signInUser } from "@/lib/api";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { api, errorMessage } from "@/lib/api";
+import { useSession } from "@/components/session/SessionProvider";
+import { PasswordField } from "@/components/account/PasswordField";
+import {
+  REGISTRATION_PATTERN,
+  REGISTRATION_MESSAGE,
+} from "@/shared/registration";
 import styles from "@/app/sign-in/page.module.css";
-
-/*
- * SignInForm — the only client component on /sign-in.
- * Validates locally, then calls the lib/api.ts stub, which always
- * rejects with BACKEND_NOT_CONNECTED. Nothing is saved, sent, or stored.
- * No password field: sign-in is by registered name.
- */
-
 export function SignInForm() {
-  const [registeredName, setRegisteredName] = useState("");
+  const [registrationNumber, setNumber] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [status, setStatus] = useState("");
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
-    e.preventDefault();
-    const name = registeredName.trim();
-    if (name.length === 0) {
-      setError("Registered name is required.");
-      setStatus("");
-      return;
-    }
-    setError("");
-
-    signInUser({ registeredName: name }).catch(() => {
-      setStatus("Sign-in isn't open yet. Nothing has been saved.");
-    });
-  };
-
+  const [busy, setBusy] = useState(false);
+  const session = useSession();
+  const router = useRouter();
   return (
-    <form noValidate onSubmit={handleSubmit}>
-      <div className={styles.field}>
-        <label htmlFor="registered-name">
-          <span className={styles.label}>Registered name</span>
-        </label>
-        <input
-          id="registered-name"
-          name="registeredName"
-          type="text"
-          autoComplete="username"
-          required
-          value={registeredName}
-          onChange={(e) => setRegisteredName(e.target.value)}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={error ? "registered-name-error" : undefined}
-          className={styles.input}
-          placeholder="Registered name"
-        />
-        {error ? (
-          <p className={styles.error} id="registered-name-error">
-            {error}
+    <form
+      onSubmit={async (e) => {
+        e.preventDefault();
+        if (busy) return;
+        if (!REGISTRATION_PATTERN.test(registrationNumber.trim())) {
+          setError(REGISTRATION_MESSAGE);
+          return;
+        }
+        if (!password) {
+          setError("Enter your registration number and password.");
+          return;
+        }
+        setBusy(true);
+        setError("");
+        try {
+          session.signedIn(
+            await api.login(registrationNumber.trim(), password),
+          );
+          setPassword("");
+          router.push("/my-team");
+        } catch (e) {
+          setError(errorMessage(e));
+        } finally {
+          setBusy(false);
+        }
+      }}
+      aria-busy={busy}
+    >
+      <fieldset disabled={busy} className="account-fields">
+        <div className={styles.field}>
+          <label htmlFor="registration-number" className={styles.label}>
+            Registration number
+          </label>
+          <input
+            className={styles.input}
+            id="registration-number"
+            name="registrationNumber"
+            autoComplete="username"
+            required
+            inputMode="numeric"
+            pattern="[0-9]{12}"
+            minLength={12}
+            maxLength={12}
+            placeholder="251090050450"
+            aria-describedby="registration-help"
+            value={registrationNumber}
+            onChange={(e) => setNumber(e.target.value)}
+          />
+          <p id="registration-help" className={styles.hint}>
+            Enter all 12 digits of your registration number.
           </p>
-        ) : null}
-      </div>
-
-      {status ? (
-        <p className={styles.status} role="status" aria-live="polite">
-          {status}
+        </div>
+        <PasswordField value={password} onChange={setPassword} />
+        <p>
+          <Link href="/forgot-password">Forgot password?</Link>
         </p>
-      ) : (
-        <p className={styles.status} role="status" aria-live="polite" hidden>
-          No submission yet.
+        <p role="alert" className={styles.error}>
+          {error}
         </p>
-      )}
-
-      <button
-        type="submit"
-        className={`button button-primary ${styles.submit}`}
-      >
-        Sign in <span aria-hidden="true">↗</span>
-      </button>
+        <button
+          className={`button button-primary ${styles.submit}`}
+          type="submit"
+        >
+          {busy ? "Signing in…" : "Sign in"}
+        </button>
+      </fieldset>
+      <p className={styles.swap}>
+        First visit? <Link href="/register">Register your account</Link>
+      </p>
     </form>
   );
 }

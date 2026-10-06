@@ -44,14 +44,14 @@ export default function SignInPage() {
             Welcome back.
           </h2>
           <p className={styles.lede}>
-            Sign in with your registered name to get back to your team.
+            Sign in with your Techfest registration number and password.
           </p>
           <SignInForm />
           <div className={styles.previewNote}>
-            <span>INTERFACE PREVIEW</span>
+            <span>PARTICIPANT ACCOUNTS</span>
             <p>
-              Sign-in is not connected yet. Verification will be available when
-              participant access opens.
+              Activate your imported Techfest account before your first sign-in.
+              Email verification is unavailable until delivery is configured.
             </p>
           </div>
           <p className={styles.swap}>
